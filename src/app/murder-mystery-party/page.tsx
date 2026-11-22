@@ -28,6 +28,7 @@ export const metadata = pageMetadata({
     "murder mystery party game", "murder mystery party on phones", "murder mystery game for adults", "printable murder mystery party",
     "escape room party at home", "family gathering game", "dinner party mystery game", "1920s murder mystery party",
     "train murder mystery game", "group night game", "youth leaders' night game", "escape room on phones",
+    "murder mystery for a large group", "murder mystery game for 20 people", "printable case notebook", "whodunit party game",
   ],
 });
 
@@ -56,12 +57,12 @@ const STEPS = [
     body: "Join for free, open 🎉 Party Games and press Add to my sets on the mystery you want. A new account for friends and family, or for a church or youth group, has both already, in Starter sets.",
   },
   {
-    title: "Print 8 cards and tape them up",
-    body: "Each case has 8 stations — the rooms of the house, the cars of the train. Print the station cards and tape them up around the house before anyone arrives.",
+    title: "Print the places and a notebook for each team",
+    body: "Each case has 8 places — the rooms of the house, the cars of the train. For a small party, print them as place sheets and tape them up around the house; for a big one, use the usual Qrewzi slips and each team's phones say which slip is which place. Print a case notebook for each team too — the suspects, a timeline and the paper puzzles.",
   },
   {
-    title: "Qrewzers → Everyone together → walking to stations",
-    body: "On the Live page choose 🪖 Qrewzers, then 🏠 Everyone together under Who plays together?, then walking to stations. Put the room code on the TV.",
+    title: "Qrewzers → Who plays together? → walking to stations",
+    body: "On the Live page choose 🪖 Qrewzers, then 🏠 Everyone together for up to eight (or 🏁 Teams race for more), then walking to stations. Put the room code on the TV.",
   },
   {
     title: "Everyone joins on their own phone",
@@ -72,11 +73,19 @@ const STEPS = [
 const FAQ: FaqItem[] = [
   {
     q: "How many people can play?",
-    a: "It is written for about six — two groups of three working one case. A bigger party still plays one case together: groups of up to three form at the stations, and everything any group finds is in everyone's satchel.",
+    a: "It is written for about six — two groups of three working one case — and up to eight play one case together. A bigger party splits into teams of about six racing each other, each with its own case and its own map of which Qrewzi slip is which place. Type the number coming on the case's card and Qrewzi says how many teams and the fewest rooms you need: 24 players make four teams and can play in one room.",
   },
   {
     q: "How long does it take?",
     a: "About 45 to 50 minutes: 8 stations to search, five locks to open, then the murderer to name.",
+  },
+  {
+    q: "Can someone just guess the murderer?",
+    a: "It doesn't pay. The charge asks who, how and when — all three must be right — and a wrong charge shuts it for three minutes without saying which part was wrong. Nobody crosses a suspect off but the players.",
+  },
+  {
+    q: "Can a group share one phone?",
+    a: "Yes. Three names on one phone are a group of three: one holds the phone, and the others keep the case notebook and work the paper puzzles.",
   },
   {
     q: "Do the guests need an app or an account?",
@@ -155,12 +164,14 @@ export default function MurderMysteryPartyPage() {
       <section className="section-tight">
         <div className="container" style={{ maxWidth: 980 }}>
           <div className="eyebrow">🏠 Everyone together</div>
-          <h2 style={{ marginTop: 12 }}>One case. Nobody solves it alone.</h2>
+          <h2 style={{ marginTop: 12 }}>One case. Nobody solves it alone — or by guessing.</h2>
           <div style={{ marginTop: 24, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 14 }}>
             <Mini title="Shared evidence" body="Everything any group finds goes in everyone's satchel, and the whole party hears when a station is solved or a lock opens." />
             <Mini title="Locks you open together" body="The locks open with the evidence, so what one group finds is what the next lock needs — and what's inside a lock is everyone's." />
             <Mini title="No station done twice" body="Qrewzi deals each group a station nobody has solved yet, and the case board shows what is still missing and where it comes from." />
-            <Mini title="The accusation" body="When the locks are open, the party names the murderer. One wrong name gives nothing away." />
+            <Mini title="Prove it" body="When the locks are open, the party names the murderer — and how and when it was done. A wrong charge shuts the warrant for three minutes and doesn't say which part was wrong." />
+            <Mini title="Your own suspects board" body="Each group crosses suspects off as the evidence clears them; a name is struck out when every group agrees, and a split is lit up to argue over." />
+            <Mini title="A pencil and a notebook" body="Each team gets a case notebook to fill in: the suspects to weigh, a timeline, the places — and a maze, a peg board or a cipher wheel to work on paper." />
           </div>
         </div>
       </section>

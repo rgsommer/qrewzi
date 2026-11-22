@@ -8,7 +8,12 @@ import Faq, { type FaqItem } from "../components/Faq";
  * in the same physical classroom, in 45 minutes. Breakout EDU is one
  * $150 kit per team; printable kits are generic and shipped frozen. Our
  * escape rooms are AI-generated from any lesson, in any theme the
- * teacher types, in 90 seconds. The copy below sells that gap.
+ * teacher types, in 90 seconds — and a generated room is a mystery that
+ * plays fair (the Curriculate repo's CLAUDE.md §E "A generated escape room
+ * is a fair-play mystery" and §G13): suspects, evidence that clears each
+ * innocent, locks opened with the evidence, and a charge that must be proved.
+ * Every claim below is one the product does; the classroom example is the
+ * water-cycle case in backend/tests/escape-mystery-fixtures.mjs.
  *
  * Primary CTA is the live demo (set.qrewzi.com/demo — Treasure Island
  * right now, no login needed). Secondary CTA is the free sign-up.
@@ -17,9 +22,12 @@ import Faq, { type FaqItem } from "../components/Faq";
 // what this page already says — shown here and given to search engines as
 // FAQPage data (components/Faq).
 const ESCAPE_FAQ: FaqItem[] = [
-  { q: "How long does it take to make a classroom escape room?", a: "About ninety seconds. Type the lesson and a theme — Halloween, Treasure Island, anything — and press Generate. Every team gets its own themed room, built around your curriculum." },
-  { q: "Can several teams play at once in one classroom?", a: "Yes. Six teams can each play their own escape room in the same classroom, side by side, on their own devices, while the projector keeps score." },
-  { q: "Do I need to print anything or buy a kit?", a: "No. There's no kit to buy and nothing to print: the clues, locks and vault live on the students' devices." },
+  { q: "How long does it take to make a classroom escape room?", a: "About ninety seconds. Type the lesson and a theme — Halloween, Treasure Island, anything — and press Generate. Qrewzi writes a case from your unit: suspects drawn from the lesson, evidence at every station, and locks that open with the evidence." },
+  { q: "Can several teams play at once in one classroom?", a: "Yes. Teams of up to six race each other, each on its own case, in the same classroom, while the projector keeps score. Or the whole class works one case together." },
+  { q: "Do I need to print anything or buy a kit?", a: "There's no kit to buy. Teams walk to the 8 Qrewzi station cards — the same cards on your walls work for every game — or play on screen. For pencil work, print a case notebook for each team: the suspects to weigh, a timeline to fill in, and the mazes and cipher wheel to work on paper." },
+  { q: "Can students just guess who did it?", a: "Guessing doesn't pay. The last lock takes the name — and in the ready-made mysteries, how and when it was done — and a wrong charge shuts it for three minutes without saying which part was wrong. The case board never crosses anyone off for them: they cross suspects off themselves." },
+  { q: "How many rooms do I need for a big group?", a: "Type the number of players on the escape room's card and Qrewzi says. With each team its own map, every team's places are on the usual slips, spread so no two teams crowd one slip: 24 players make four teams and can play in one room; 30 need two rooms; across four rooms no slip is shared at all." },
+  { q: "Can a team share one device?", a: "Yes. Three names on one tablet are a group of three: one holds the device, and the others fill in the case notebook and work the paper puzzles." },
   { q: "What devices do students need?", a: "Any phone, tablet or Chromebook, in the Qrewzi app or a browser. Students join with a room code — no accounts." },
   { q: "Is it a Breakout EDU alternative?", a: "Yes. Instead of one physical kit per team, every lesson can be an escape room in any theme, and every team gets its own." },
   { q: "Can I try one before signing up?", a: "Yes. The live demo opens a ready-made room with a room code and QR — no sign-up needed." },
@@ -53,10 +61,10 @@ export default function EscapeRoomsPage() {
           >
             Type the lesson. Type the theme — <strong>Halloween</strong>,{" "}
             <strong>Treasure Island</strong>, <strong>Reformation Day</strong>, anything.
-            Click <strong>Generate</strong>. Ninety seconds later every team in
-            your room is in their own themed escape room, built around your
-            curriculum. The projector keeps score. The HUD lives on their
-            devices. The vault opens when all three cipher digits are theirs.
+            Click <strong>Generate</strong>. Ninety seconds later your class has a
+            case to crack, built from your curriculum: suspects, evidence at every
+            station, locks that open with the evidence, and one name to prove at the
+            end. The projector keeps score. The case board lives on their devices.
           </p>
 
           <div style={{ marginTop: 32, display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
@@ -120,7 +128,7 @@ export default function EscapeRoomsPage() {
               lineHeight: 1.5,
             }}
           >
-            With Qrewzi, every lesson can be an escape room, in any theme, and six teams can play in parallel on their own devices. 90 seconds of teacher time. Zero printing.
+            With Qrewzi, every lesson can be an escape room, in any theme, and six teams can play in parallel on their own devices. 90 seconds of teacher time. No kit to buy.
           </p>
         </div>
       </section>
@@ -153,7 +161,7 @@ export default function EscapeRoomsPage() {
             <Step
               n={3}
               title="Run the room"
-              body="Projector shows the room code + QR. Six teams scan in. Every device shows the team's five chests across the top — locked, ready, open — and the projector shows every team's. The vault opens when they put the clues together."
+              body="The projector shows the room code and QR. Teams scan in, everyone says they're ready, and the case begins for all of them at once. Every device carries the case board; the projector shows every team's way out."
             />
           </div>
         </div>
@@ -167,7 +175,7 @@ export default function EscapeRoomsPage() {
         <div className="container" style={{ maxWidth: 980 }}>
           <div className="eyebrow" style={{ textAlign: "center", color: "var(--navy)" }}>Anatomy of a room</div>
           <h2 style={{ textAlign: "center", marginTop: 12, marginBottom: 32 }}>
-            Keys → Locks → Fragments → The Vault.
+            Evidence → Locks → The case board → The charge.
           </h2>
 
           <div
@@ -178,24 +186,24 @@ export default function EscapeRoomsPage() {
             }}
           >
             <Piece
-              glyph="🗝"
-              name="Keys"
-              body="Earned by completing curriculum tasks. One task might grant a 'Shepherd's Staff' or a 'Monk's Ink Pot'. Keys are the proof of learning."
+              glyph="🧩"
+              name="Evidence"
+              body="Earned at the stations, where every task is still a task on the lesson. A timeline, a note, a photo, a page of the textbook: each piece clears a suspect or points at the one who did it."
             />
             <Piece
               glyph="🔒"
               name="Locks"
-              body="Gated by the keys they need. Each lock has a themed narrative (the Printing Press Plates, the Scriptorium Scroll) and a curriculum hint, not a party-trick riddle."
+              body="Opened with the evidence: a day to put in order, a cipher wheel, a maze that draws a letter, a peg board, a symbol key, a locked drawer. Each holds the piece the next one needs."
             />
             <Piece
-              glyph="🧩"
-              name="Fragments"
-              body="Revealed when a lock opens — single cipher digits etched on brass tiles or carved into cliffs. Teams accumulate them in position order."
+              glyph="📋"
+              name="The case board"
+              body="On every device: each lock, what it needs and where that comes from, and the suspects — crossed off by the players themselves, never by the game."
             />
             <Piece
-              glyph="📜"
-              name="The Vault"
-              body="The final synthesis lock. Enter the digits in order. First team home wins. 'He Is Risen' / 'The Castle Church Door' / 'From Your Valentine'."
+              glyph="⚖️"
+              name="The charge"
+              body="The last lock takes one name. A wrong suspect is never called 'close', and a wrong charge shuts it for three minutes — guessing doesn't pay."
             />
           </div>
 
@@ -208,12 +216,39 @@ export default function EscapeRoomsPage() {
               border: "2px solid var(--navy)",
             }}
           >
-            <div className="eyebrow" style={{ color: "var(--coral)", marginBottom: 8 }}>Example — grade 4 Fractions, Halloween theme</div>
+            <div className="eyebrow" style={{ color: "var(--coral)", marginBottom: 8 }}>Example — grade 5, the water cycle: &ldquo;The Case of the Vanishing Puddle&rdquo;</div>
             <div style={{ fontSize: 15, color: "var(--navy)", lineHeight: 1.65 }}>
-              <strong>Lock 1 — &quot;The Witch&apos;s Fraction Cauldron&quot;</strong>: &quot;Put the spell steps in the correct order to turn an improper fraction potion into a simplified mixed number before the candles go dark.&quot; Earn the <em>Spiderweb Cipher Tile</em> (digit 4).<br />
-              <strong>Lock 2 — &quot;The Haunted Fraction Hall&quot;</strong>: &quot;By candlelight, decide if each ghostly fraction clue is true or false.&quot; Earn the <em>Pumpkin Lantern Cipher</em> (digit 2).<br />
-              <strong>Lock 3 — &quot;The Spiderweb Vault&quot;</strong>: Enter the digits in order to open the vault. 4-2-7.
+              <strong>The question:</strong> who emptied the playground puddle? The suspects are the water cycle itself — Evaporation, Condensation, Precipitation, Runoff and Infiltration, each with a motive, an alibi and a statement.<br />
+              <strong>The evidence:</strong> the weather station&apos;s report, the caretaker&apos;s notes, the class&apos;s own surface test and a photo of a cold juice bottle each clear a suspect; page 42 of the science book catches one in a lie.<br />
+              <strong>The locks:</strong> the caretaker&apos;s cupboard (put the day in order), the science cabinet (turn the cipher wheel), the weather box (the word for the playground&apos;s surface) — each holding the next piece.<br />
+              <strong>The charge:</strong> the one name the evidence doesn&apos;t clear.
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================ MYSTERIES THAT PLAY FAIR ============================ */}
+      <section id="mysteries" className="section" style={{ scrollMarginTop: 70 }}>
+        <div className="container">
+          <div className="eyebrow" style={{ textAlign: "center" }}>A case to crack</div>
+          <h2 style={{ textAlign: "center", marginTop: 12, marginBottom: 16 }}>
+            Mysteries that make them think — and talk.
+          </h2>
+          <p style={{ textAlign: "center", color: "var(--slate)", maxWidth: "64ch", margin: "0 auto 36px", lineHeight: 1.55 }}>
+            Qrewzi writes the case before it writes a station, and checks it plays fair: every innocent can be cleared
+            by evidence the teams are given, and the one who did it is caught by it. Below grade 7 it&apos;s never violent —
+            a theft, a sabotage, a lost object — a class never gets a murder, and adults get a whodunit.
+          </p>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 16 }}>
+            <Diff title="⚖️ Prove it" body="In the ready-made mysteries the charge asks how and when as well as who — all three must be right. A wrong charge shuts the last lock for three minutes and never says which part was wrong." />
+            <Diff title="📋 Cross off your own suspects" body="The case board never crosses anyone off for them. Each group keeps its own crosses on the shared board; a suspect is struck out when every group agrees, and a split is lit up to talk through." />
+            <Diff title="✏️ Pencil and paper" body="Print a case notebook for each team: the suspects to weigh, a timeline to fill in, the places and the locks — and the mazes, the peg board and a cut-out cipher wheel worked on paper. The phone takes only the answer." />
+            <Diff title="🗣️ Screens that make them talk" body="When phones are grouped, the ones not in play each hold a clue only that phone has — a note to unfold, a card to turn, a sketch to search — so the group has to say it out loud." />
+            <Diff title="🔍 Things to examine" body="A book opened at its ribbon, dice to roll, a stopped clock, a letter held to the candle, writing read in a mirror, a torn photo to piece together, a drawer that takes the key from another station." />
+            <Diff title="📖 Everyone starts together" body="Nothing is dealt until every device says it's ready. The case opens a chapter at a time: each chapter's stations are shared out among the groups, and opening its locks brings the next one to every device." />
+            <Diff title="🏠 One case, or teams racing" body="Eight or fewer work one case together; a bigger group races in teams of up to six, each its own case. The opening briefing says which, how many teams, and who is on yours." />
+            <Diff title="🗺️ Places, or each team its own map" body="A small group can print the case's places — the Study, the Card Table — on its 8 cards. A big one uses the usual Qrewzi slips, any number of rooms: each team's phones say which slip is which of its places, spread so no two teams crowd one slip." />
+            <Diff title="👥 How many rooms?" body="Type how many are coming and Qrewzi says: 24 players make four teams of six and can play in one room; 30 need at least two; four rooms give every team slips of its own." />
           </div>
         </div>
       </section>
@@ -227,6 +262,7 @@ export default function EscapeRoomsPage() {
           </h2>
           <p style={{ textAlign: "center", color: "var(--slate)", maxWidth: "62ch", margin: "0 auto 36px", lineHeight: 1.55 }}>
             Real puzzles with real artifacts — letters, maps, ledgers, ciphers, a theatre programme — and every lock checked so the answer can be worked out from what the team is shown. Launch one from Quick Start, or copy it into your sets and make it your own.
+            For adults, there are two murder mysteries too — <Link href="/murder-mystery-party">for a party or a group night →</Link>
           </p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 16 }}>
             <Diff title="📜 The Confederation Dispatch Box" body="History · grade 8. A locked dispatch box from the Confederation conferences turns up in a Charlottetown attic. Open its four document cases with the clerk's own papers, then the box, before the museum van is back." />
@@ -283,8 +319,8 @@ export default function EscapeRoomsPage() {
               body="Each team can call for a hint — three to a room, each a little stronger than the last, for a small cost in points. You see every call, and can approve it, write your own, or send one unasked."
             />
             <Diff
-              title="Zero prep"
-              body="90 seconds in the generator. No printing, no cutting, no laminating, no plastic locks arriving by post."
+              title="Next to no prep"
+              body="90 seconds in the generator. No kit, no plastic locks arriving by post: the station cards on your walls work for every game, and the case notebooks are there if you want pencil work."
             />
           </div>
         </div>
@@ -295,7 +331,7 @@ export default function EscapeRoomsPage() {
         <div className="container" style={{ textAlign: "center", maxWidth: 720 }}>
           <h2 style={{ color: "var(--cream)" }}>Open the demo. Scan the QR with your phone.</h2>
           <p style={{ marginTop: 16, fontSize: 17, color: "var(--cream)", opacity: 0.9 }}>
-            No sign-up. Treasure Island is live right now. You&apos;ll see the exact UX a classroom sees — projector + HUD + the vault at the end.
+            No sign-up. The demo plays Treasure Island: you&apos;ll see what a classroom sees — the projector, the chests on every device, and the way out at the end.
           </p>
           <div style={{ marginTop: 28, display: "flex", justifyContent: "center", gap: 12, flexWrap: "wrap" }}>
             <a

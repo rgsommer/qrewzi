@@ -8,13 +8,13 @@ export const metadata = pageMetadata({
   path: "/features",
   title: "Features — game modes, outdoor hunts, study & test",
   description:
-    "Every Qrewzi feature: game modes, trivia nights, escape rooms, ImagineIt outdoor hunts, play that carries on when Wi-Fi drops, study and test codes with a pot of gold for good answers, own grades.",
+    "Every Qrewzi feature: game modes, trivia nights, escape-room mysteries and murder-mystery parties, ImagineIt outdoor hunts, play that carries on when Wi-Fi drops, study and test codes with a pot of gold for good answers, own grades.",
   socialTitle: "Every feature Qrewzi ships with",
   socialDescription:
     "Game modes, trivia nights, escape rooms, ImagineIt outdoor photo hunts, games that play on when the Wi-Fi drops, study practice with buddies, a study code and a test code for every set — with a jar of gold that good answers fill — and 85+ task types.",
   keywords: [
     "classroom game features", "classroom game modes", "classroom trivia night", "Bible trivia game for kids",
-    "house points game", "school houses competition", "team building classroom game", "classroom escape room",
+    "house points game", "school houses competition", "team building classroom game", "classroom escape room", "classroom mystery game", "murder mystery party game",
     "classroom quest game", "test review game", "study challenge for students", "tapping game for the classroom", "multi-room scavenger hunt", "outdoor scavenger hunt", "schoolyard scavenger hunt", "think pair share game", "GameMaster dashboard", "projector leaderboard",
     "team superpowers", "mixed device classroom",
     "social emotional learning activities", "SEL games for the classroom", "classroom brain break", "mindfulness activity for kids",
@@ -55,7 +55,8 @@ const GROUPS: Group[] = [
     items: [
       { name: "✅ Lesson review", body: "Describe the lesson in a line and Qrewzi builds a station game on what they've learned — tasks that go over the content (questions, matching, sorting, ordering, flashcard races), tuned to the topic and grade, with an interview only when the unit has people in it." },
       { name: "📚 Introduce a chapter", body: "A first meeting with new words, in five phases: guess what they mean, sort them, meet them in context, show them in a drawing, a mime or speech, then tie them together." },
-      { name: "🔐 Escape rooms", body: "Any lesson, any theme, generated in 90 seconds — or one of six ready-made rooms, from a Confederation dispatch box to a locked-down cell lab. Five chests stay in view on every device as teams open them, each team can call for a hint, and the projector shows every team's chests.", href: "/escape-rooms", cta: "Classroom escape rooms" },
+      { name: "🔐 Escape rooms", body: "Any lesson, any theme, generated in 90 seconds as a mystery that plays fair — suspects from the unit, evidence at every station, locks opened with the evidence, and a charge to prove — or one of six ready-made rooms. One case for the class or teams racing, a case board on every device, a hint when they're stuck, and a case notebook to fill in by pencil.", href: "/escape-rooms", cta: "Classroom escape rooms" },
+      { id: "murder-mystery", name: "🔎 Murder-mystery parties", body: "Two ready-made cases for adults — a night train in 1937 and a country house in 1924. Everyone on their own phone, the places printed or on the usual slips, the suspects crossed off by the players, and the murderer named with how and when. A big party races in teams; Qrewzi says how many rooms you need.", href: "/murder-mystery-party", cta: "Murder-mystery parties" },
       { name: "💭 Think-Pair-Share", body: "List your topics and Qrewzi writes a question a round. Each round teams pair up at a station: one shares an idea, the other writes down what it heard — then passes it on, from memory, to the next pair. Scored on how much of each idea arrives.", href: "/think-pair-share", cta: "How Think-Pair-Share plays" },
       { id: "imagineit", name: "🌳 ImagineIt outdoor hunts", body: "An outdoor photo scavenger hunt from a set or a topic: nature finds first — bark up close, a cloud with a shape — then imagination prompts written from the lesson. No QR codes: each team gets the prompts in its own order and passes the camera round. The projector shows a photo wall, then a slideshow and a class vote.", href: "/imagineit", cta: "How ImagineIt runs" },
       { id: "debate-match", name: "🎤 Debate Match", body: "Two teams argue a motion from the lesson in eight timed turns — introduction, opening, rebuttal and closing for each side — each spoken by a speaker the team names. Every turn is judged on the argument and the delivery, and on answering what the other side actually said. A team without a partner debates the AI." },

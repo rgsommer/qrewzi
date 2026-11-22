@@ -55,7 +55,7 @@ const SPOTS: Spot[] = [
     id: "escape-rooms",
     tag: "Escape rooms",
     title: "An escape room for every team",
-    hook: "Any lesson and any theme in about 90 seconds: six teams, six rooms, one classroom.",
+    hook: "Any lesson and any theme in about 90 seconds: a mystery to crack, with suspects from the unit and a charge to prove.",
     href: "/escape-rooms",
     cta: "Classroom escape rooms",
     img: { src: "/spotlight/escape-rooms.webp", alt: "An escape room lock on a tablet: the code is the word that means a formal agreement between nations" },
