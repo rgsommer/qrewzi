@@ -183,8 +183,14 @@ p { margin: 0; }
 
 /* ---------- Small screens ----------
    The header keeps "Sign in" and "Join a game" on a phone; the rest folds. */
+.site-head { gap: 20px; }
+.site-nav { gap: 18px; }
 .show-sm { display: none; }
 @media (max-width: 760px) {
+  /* Inside the page's gutter on a 360-390 px phone, the wordmark, Sign in and
+     Join a game fit on one line only a little closer together. */
+  .site-head { gap: 10px; }
+  .site-nav { gap: 12px; }
   .hide-sm { display: none !important; }
   .show-sm { display: inline; }
   /* Grids laid out for a desktop stack on a phone (inline styles set the desktop columns). */

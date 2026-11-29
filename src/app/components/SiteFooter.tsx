@@ -11,7 +11,8 @@ export default function SiteFooter() {
           display: "grid",
           gridTemplateColumns: "1fr 1fr",
           gap: 40,
-          padding: "64px 0 40px",
+          paddingTop: 64,
+          paddingBottom: 40,
           alignItems: "start",
         }}
       >

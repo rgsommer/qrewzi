@@ -14,13 +14,13 @@ export default function SiteHeader() {
       }}
     >
       <div
-        className="container"
+        className="container site-head"
         style={{
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          gap: 20,
-          padding: "14px 0",
+          paddingTop: 14,
+          paddingBottom: 14,
         }}
       >
         <Link href="/" aria-label="Qrewzi home" style={{ display: "flex", alignItems: "center" }}>
@@ -31,7 +31,8 @@ export default function SiteHeader() {
             who did, is one tap from where they meant to go. On a phone the
             reading links fold away and those two stay. */}
         <nav
-          style={{ display: "flex", alignItems: "center", gap: 18, fontWeight: 700, fontSize: 15 }}
+          className="site-nav"
+          style={{ display: "flex", alignItems: "center", fontWeight: 700, fontSize: 15, whiteSpace: "nowrap" }}
         >
           <Link href="/how-it-works" className="hide-sm" style={{ color: "var(--navy)" }}>How it works</Link>
           <Link href="/features" className="hide-sm" style={{ color: "var(--navy)" }}>Features</Link>
