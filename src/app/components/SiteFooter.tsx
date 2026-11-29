@@ -47,6 +47,7 @@ export default function SiteFooter() {
             <FLink href="https://set.qrewzi.com/signup">Join for free</FLink>
           </FooterCol>
           <FooterCol title="Student app">
+            <FLink href="/app">Get the app</FLink>
             <FLink href={PLAY_URL}>Google Play</FLink>
             <FLink href={APP_STORE_URL}>App Store</FLink>
             <FLink href="https://play.qrewzi.com">Join in a browser</FLink>
@@ -64,7 +65,7 @@ export default function SiteFooter() {
           <FooterCol title="Company">
             <FLink href="/about">About</FLink>
             <FLink href="/support">Help</FLink>
-            <FLink href="mailto:hello@qrewzi.com">Contact</FLink>
+            <FLink href="/contact">Contact</FLink>
           </FooterCol>
           <FooterCol title="Legal">
             <FLink href="/privacy">Privacy</FLink>
@@ -82,7 +83,14 @@ export default function SiteFooter() {
         }}
       >
         <div className="container" style={{ display: "flex", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
-          <div>© {new Date().getFullYear()} Qrewzi · Hamilton, ON</div>
+          {/* Who makes it, said once and quietly: Qrewzi is Curriculate's product. */}
+          <div>
+            © {new Date().getFullYear()} Qrewzi · by{" "}
+            <a href="https://www.curriculate.net" style={{ color: "var(--slate-soft)", textDecoration: "underline", textUnderlineOffset: 2 }}>
+              Curriculate
+            </a>{" "}
+            · Hamilton, ON
+          </div>
           <div>Made for teachers · Made in Canada 🇨🇦</div>
         </div>
       </div>

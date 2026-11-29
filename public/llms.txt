@@ -41,4 +41,5 @@ Qrewzi is made in Canada for teachers. It is also used by youth groups, churches
 - Teachers sign up: https://set.qrewzi.com/signup
 - Live demo, no sign-up: https://set.qrewzi.com/demo
 - Students join: https://play.qrewzi.com
-- Contact: hello@qrewzi.com
+- Student app (iPhone, iPad, Android): https://www.qrewzi.com/app
+- Contact: hello@qrewzi.com (https://www.qrewzi.com/contact)

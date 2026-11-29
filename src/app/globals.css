@@ -318,6 +318,11 @@ p { margin: 0; }
   .hello-points { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* /contact — four ways on: four across, two on a tablet, one on a phone (never three and one). */
+.contact-leads { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 920px) { .contact-leads { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 540px) { .contact-leads { grid-template-columns: minmax(0, 1fr); } }
+
 /* The pot of gold (components/GoldJarArt.tsx): three marked answers each poof a coin that
    arcs over and drops into the jar, two seconds apart, round and round. Laid out from the
    left edge in pixels, since each coin's flight (--dx, --dy) is measured to the jar's mouth. */
