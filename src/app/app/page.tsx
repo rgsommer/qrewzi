@@ -63,6 +63,12 @@ export default function AppPage() {
               K7Q-MXR). Both go in the same box in the app.
             </p>
             <p style={{ marginTop: 10, fontSize: 16.5, color: "var(--slate)", lineHeight: 1.55 }}>
+              <b>Already practising with Qrewzi?</b> You don&rsquo;t need the study code again. Go to{" "}
+              <a href="https://play.qrewzi.com/study" style={{ fontWeight: 800 }}>play.qrewzi.com/study</a> and sign in
+              with your Qrewzi name (like otter117), or your name and your PIN &mdash; your study sets are all there.
+              The very first time, you sign in with the code your teacher gives you.
+            </p>
+            <p style={{ marginTop: 10, fontSize: 16.5, color: "var(--slate)", lineHeight: 1.55 }}>
               No code? Ask your teacher &mdash; only they have it. Just want to see what Qrewzi is like? Open{" "}
               <a href="https://play.qrewzi.com" style={{ fontWeight: 800 }}>play.qrewzi.com</a> and tap{" "}
               <b>Try a demo game</b>, no code needed.
