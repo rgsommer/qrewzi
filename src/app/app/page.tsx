@@ -46,6 +46,32 @@ export default function AppPage() {
       </section>
 
       <section className="section-tight" style={{ paddingTop: 0 }}>
+        <div className="container" style={{ maxWidth: 760 }}>
+          <div
+            id="code"
+            style={{
+              border: "2px solid var(--navy)",
+              borderRadius: 18,
+              padding: "clamp(18px, 3vw, 26px)",
+              background: "#fff",
+            }}
+          >
+            <h2 style={{ fontSize: "clamp(22px, 3vw, 28px)" }}>🔑 Where&rsquo;s my code?</h2>
+            <p style={{ marginTop: 10, fontSize: 16.5, color: "var(--slate)", lineHeight: 1.55 }}>
+              Your teacher gives it to you. For a class game it&rsquo;s the short <b>room code</b> on the board or
+              projector. For practice, it&rsquo;s a <b>study code</b> your teacher posts for your class (it looks like
+              K7Q-MXR). Both go in the same box in the app.
+            </p>
+            <p style={{ marginTop: 10, fontSize: 16.5, color: "var(--slate)", lineHeight: 1.55 }}>
+              No code? Ask your teacher &mdash; only they have it. Just want to see what Qrewzi is like? Open{" "}
+              <a href="https://play.qrewzi.com" style={{ fontWeight: 800 }}>play.qrewzi.com</a> and tap{" "}
+              <b>Try a demo game</b>, no code needed.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-tight" style={{ paddingTop: 0 }}>
         <div className="container" style={{ maxWidth: 1000 }}>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: 16 }}>
             <Use icon="🎮" title="Join a game">
@@ -53,8 +79,8 @@ export default function AppPage() {
               team and press Join Room.
             </Use>
             <Use icon="📚" title="Study for a quiz or test">
-              Got a study code from your teacher? Type it in for practice tests in the shape of the real one, a class
-              board of personal bests, and a pot of gold to fill with good answers.
+              Got a study code from your teacher? Type it in for practice tests with the same kinds of questions as
+              the real one, a class board of personal bests, and a pot of gold to fill with good answers.
             </Use>
             <Use icon="🌐" title="Or use a browser">
               The app and <a href="https://play.qrewzi.com" style={{ fontWeight: 800 }}>play.qrewzi.com</a> are the
