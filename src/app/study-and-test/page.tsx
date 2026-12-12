@@ -36,7 +36,7 @@ export default function StudyAndTestPage() {
       title="Study for it, then the quiz and the test — from the set you already have."
       answer={[
         "Every Qrewzi set is also a study set, a quiz and a test. Press 📚 Study, ✏️ Quiz or 📝 Test on the set's card and an invitation is copied for your class post. Qrewzi writes the questions from the set — matching, multiple choice, true or false, fill in the blanks, short answers and an essay — fact-checks every one, and keeps the test's own questions apart from the ones students practise on.",
-        "With the study code, students take practice tests and practice quizzes as often as they like: the questions they've met least come first, and the ones they got wrong come back until they get them right. A Study Guide, short lessons, worked examples and review cards fill the gaps, and gold, pets and partner games keep them coming back. With the quiz or test code, every student gets a different paper, marked the moment they hand it in; the grade is provisional until you review it.",
+        "With the study code, students take practice tests and practice quizzes as often as they like: the questions they've met least come first, and the ones they got wrong come back until they get them right. A Study Guide, short lessons, worked examples and review cards fill the gaps, and gold, pets and partner games keep them coming back. With the quiz or test code, every student gets a different paper, marked the moment they hand it in; the grade is provisional until it's reviewed — by you, or by itself after 24 hours.",
       ]}
       note="On phones, tablets and Chromebooks. Students sign in with their name and a PIN — no email, no accounts, nothing to install."
       closingTitle="Press 📚 Study on your next set."
@@ -46,7 +46,7 @@ export default function StudyAndTestPage() {
         { emoji: "👁", name: "Preview the test", body: "See the test as a student sees it, with every answer. Strike any question, or move one between the test and practice. A question the fact checker doubted waits for you." },
         { emoji: "📚", name: "Students study", body: "A little at a time, all week: practice tests with feedback after every part, their mistakes first, 🔁 how far through the unit they are, and a class board of personal bests by board name." },
         { emoji: "📝", name: "Quiz or test day", body: "One attempt each, on their own devices or the class's tablets — a quiz in 20 minutes, a test in 50. Leaving the screen pauses it and is recorded, and you watch it all on the Live page." },
-        { emoji: "📊", name: "Review and export", body: "The grade comes up as they hand in, provisional until you review it. The report comes by email when the test closes, with the Edsby file — and the study report, with each student's study mark, follows it." },
+        { emoji: "📊", name: "Review and export", body: "The grade comes up as they hand in, provisional until it's reviewed — by you, or by itself after 24 hours. The report comes by email when the test closes, with the Edsby file — and the study report, with each student's study mark, follows it." },
       ]}
       pointsTitle="Why it's built this way."
       points={[

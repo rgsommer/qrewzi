@@ -37,7 +37,7 @@ export default function OnlineTestsPage() {
       eyebrow="Online quizzes & tests"
       title="Online quizzes and tests that mark themselves — and are hard to cheat on."
       answer={[
-        "Every Qrewzi set comes with a ✏️ quiz code and a 📝 test code. Students sit it on their own devices or the class's tablets. Every student gets a different paper drawn from the unit's question bank, marked the moment they hand it in — written answers by AI, against the unit — and the grade stays provisional until you review it.",
+        "Every Qrewzi set comes with a ✏️ quiz code and a 📝 test code. Students sit it on their own devices or the class's tablets. Every student gets a different paper drawn from the unit's question bank, marked the moment they hand it in — written answers by AI, against the unit — and the grade stays provisional until it's reviewed — by you, or by itself after 24 hours.",
         "It's built against cheating: no copy, cut or paste, the answer key never on the device, a pause and a record every time a student leaves the screen, one tap to warn a student whose eyes are wandering, and the right answers kept shut until every class has written it.",
       ]}
       note="On phones, tablets and Chromebooks. Students sign in with their name and a PIN — no email, no accounts, nothing to install."
