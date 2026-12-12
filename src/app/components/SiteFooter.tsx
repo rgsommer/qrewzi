@@ -59,6 +59,8 @@ export default function SiteFooter() {
             <FLink href="/ai-scavenger-hunt-generator">AI scavenger hunt generator</FLink>
             <FLink href="/review-games">Review games</FLink>
             <FLink href="/study-and-test">Practice tests &amp; unit tests</FLink>
+            <FLink href="/online-tests">Online tests that mark themselves</FLink>
+            <FLink href="/gamified-studying">Gamified studying</FLink>
             <FLink href="/goosechase-alternative">Goosechase alternative</FLink>
             <FLink href="/kahoot-alternative">Kahoot alternative</FLink>
             <FLink href="/compare">How Qrewzi compares</FLink>

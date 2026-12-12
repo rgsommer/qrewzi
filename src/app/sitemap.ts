@@ -8,6 +8,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Bump this when page content changes; a fresh date on every build tells
   // crawlers nothing.
   const now = new Date("2026-11-11");
+  // The pages brought up to date with the product on 2026-12-12.
+  const dec12 = new Date("2026-12-12");
   const p = (path: string, priority: number, changeFrequency: "daily" | "weekly" | "monthly", lastModified = now) => ({
     url: `${base}${path}`,
     lastModified,
@@ -16,18 +18,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
 
   return [
-    p("/",              1.0, "weekly"),
+    p("/",              1.0, "weekly", dec12),
     p("/escape-rooms",  0.95, "weekly"),
     // The pages that answer a teacher's question in so many words.
     p("/classroom-scavenger-hunt", 0.95, "monthly"),
     p("/qr-code-scavenger-hunt", 0.9, "monthly"),
     p("/ai-scavenger-hunt-generator", 0.9, "monthly"),
     p("/review-games", 0.9, "monthly"),
-    p("/study-and-test", 0.9, "monthly"),
+    p("/study-and-test", 0.9, "monthly", dec12),
+    p("/online-tests", 0.9, "monthly", dec12),
+    p("/gamified-studying", 0.9, "monthly", dec12),
     p("/goosechase-alternative", 0.85, "monthly"),
     p("/kahoot-alternative", 0.85, "monthly"),
     p("/compare", 0.85, "monthly", new Date("2026-11-18")),
-    p("/game-modes",    0.9, "monthly"),
+    p("/game-modes",    0.9, "monthly", dec12),
     p("/trivia-night",  0.9, "monthly"),
     p("/imagineit",     0.9, "monthly"),
     p("/think-pair-share", 0.9, "monthly"),
@@ -36,11 +40,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     p("/murder-mystery-party", 0.85, "monthly", new Date("2026-11-22")),
     p("/prayer",        0.85, "monthly"),
     p("/teams",         0.85, "monthly"),
-    p("/features",      0.8, "monthly"),
-    p("/how-it-works",  0.8, "monthly"),
+    p("/features",      0.8, "monthly", dec12),
+    p("/how-it-works",  0.8, "monthly", dec12),
     p("/pricing",       0.7, "monthly"),
-    p("/free",          0.6, "monthly"),
-    p("/about",         0.5, "monthly"),
+    p("/free",          0.6, "monthly", dec12),
+    p("/about",         0.5, "monthly", dec12),
     p("/app",           0.6, "monthly", new Date("2026-11-28")),
     p("/support",       0.4, "monthly"),
     p("/contact",       0.4, "monthly", new Date("2026-11-28")),
