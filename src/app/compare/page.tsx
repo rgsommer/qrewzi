@@ -88,7 +88,7 @@ const FAQ = [
   },
   {
     q: "Why are some of Qrewzi's own cells marked partly or no?",
-    a: "Because that is what's true. Qrewzi has no read-aloud and no review schedule over days, and some of its tasks are races. Where another tool does something Qrewzi doesn't, the table says so.",
+    a: "Because that is what's true. Qrewzi has no read-aloud and no per-student extra time, and some of its tasks are races. Where another tool does something Qrewzi doesn't, the table says so.",
   },
   {
     q: "Can I use Qrewzi alongside these tools?",

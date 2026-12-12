@@ -50,7 +50,7 @@ export default function KahootAlternativePage() {
       }}
       faqTitle="Kahoot alternatives, answered"
       faq={[
-        { q: "Can I still run a whole-class quiz?", a: "Yes — a trivia night plays the whole room at once, and in Duels every player plays on their own, one-on-one. Most Qrewzi games, though, are built around teams." },
+        { q: "Can I still run a whole-class quiz?", a: "Yes — Face-off plays the whole room at once on the projector, in two sides; in Solo Arena every player answers every question from their own seat; in Duels every player plays one-on-one; and a trivia night plays the whole room at once. Most Qrewzi games, though, are built around teams." },
         { q: "Do students need their own devices?", a: "No. One device per team is enough — a phone, tablet or Chromebook, in the app or a browser, with no accounts." },
         { q: "Is it a Blooket or Gimkit alternative too?", a: "If you want teams moving and working together rather than individual play, yes — the same lesson can also run as an escape room or a trivia night." },
         { q: "How much does it cost?", a: "Your first three months are free, with everything included and no card needed. After that, carry on with the Free plan or choose a paid plan." },

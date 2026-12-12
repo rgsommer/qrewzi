@@ -101,20 +101,20 @@ const SPOTS: Spot[] = [
   {
     id: "study-and-test",
     tag: "Study & Test",
-    title: "Study with a partner, then the test",
-    hook: "Every set has a study, a quiz and a test code: study alone or with a partner, then one attempt at the test, paused if they leave the screen, the grade yours.",
+    title: "Practice, then the test",
+    hook: "Every set is also a study set, a quiz and a test: practice that brings their mistakes back first, then a different paper each, marked as they hand it in — the grade yours.",
     href: "/study-and-test",
     cta: "How Study & Test works",
     art: <StudyTestArt />,
   },
   {
-    id: "practice",
-    tag: "Practice at home",
-    title: "Practice that marks what they write",
-    hook: "Teach It, short and open answers are marked, with a 📖 Words sheet for words not learned yet.",
-    href: "/features#practice",
-    cta: "Study practice",
-    art: <PracticeArt />,
+    id: "pets",
+    tag: "Study codes",
+    title: "A pet that needs them to study",
+    hook: "Gold from good answers hatches a pet that stays well only while they keep practising — 26 kinds to collect.",
+    href: "/gamified-studying",
+    cta: "Gamified studying",
+    art: <PetArt />,
   },
 ];
 
@@ -350,16 +350,29 @@ function StudyTestArt() {
   );
 }
 
-function PracticeArt() {
+// A study pet as its card shows it: health from scores, happiness from
+// practice time, a trick learned, and the last practice part's gift.
+function PetArt() {
+  const bar = (label: string, pct: number, fill: string) => (
+    <div style={{ display: "grid", gridTemplateColumns: "64px 1fr 34px", alignItems: "center", gap: 8 }}>
+      <span style={{ fontWeight: 900, fontSize: 12 }}>{label}</span>
+      <span style={{ height: 10, borderRadius: 999, background: "var(--cream-shade)", overflow: "hidden" }}>
+        <span style={{ display: "block", width: `${pct}%`, height: "100%", background: fill }} />
+      </span>
+      <span style={{ fontSize: 12, fontWeight: 800, color: "var(--slate)" }}>{pct}</span>
+    </div>
+  );
   return (
-    <div className="art art-practice" role="img" aria-label="A practice answer in a student's own words, marked right, with the Words button">
-      <div className="art-sheet" style={{ gap: 10 }}>
+    <div className="art art-practice" role="img" aria-label="A study pet's card: Pixel the young fox, its health and happiness bars, a trick learned, and ten health points from a practice part">
+      <div className="art-sheet" style={{ gap: 8 }}>
         <div className="art-sheet-head">
-          <span>✍️ Teach It</span>
-          <span className="art-words">📖 Words</span>
+          <span><span aria-hidden="true">🦊</span> Pixel · young fox</span>
+          <span className="art-words">✨ Uncommon</span>
         </div>
-        <div className="art-quote">&ldquo;A treaty is a formal agreement between countries.&rdquo;</div>
-        <div className="art-marked">✅ Right — that explains <b>treaty</b>.</div>
+        {bar("❤️ Health", 82, "#ef4444")}
+        {bar("😊 Happy", 64, "#f59e0b")}
+        <div className="art-quote">🎪 Tricks: 🌀 Spin · 🐇 Hop</div>
+        <div className="art-marked">+10 ❤️ for Pixel from today&rsquo;s practice part</div>
       </div>
     </div>
   );

@@ -279,7 +279,7 @@ export const GROUPS: Group[] = [
         label: "Mistakes come back",
         why: "Meeting a missed question again, after the answer, is what turns a mistake into learning.",
         cells: {
-          qrewzi: y("A team that finishes early redoes its weakest tasks in a fresh version; in partner study a missed question comes back; a short answer met again shows last time's answer and feedback."),
+          qrewzi: y("A question missed in practice comes back first in the next practice test, tagged Try again, until it's right; a short answer met again shows last time's answer and feedback; a team that finishes a game early redoes its weakest tasks in a fresh version."),
           kahoot: y("After a game, the app's Correct missed questions replays the ones a player got wrong.", ["k-missed"]),
           blooket: y("Mastery ordering shows wrongly answered questions more often.", ["b-host"]),
           gimkit: y("Smart Repetition brings back the questions each student missed more often, in every game.", ["g-repeat"]),
@@ -312,7 +312,7 @@ export const GROUPS: Group[] = [
         label: "Review spaced over days",
         why: "Practice spread over days is remembered far longer than the same practice in one sitting.",
         cells: {
-          qrewzi: n("No review schedule. Each practice test draws the questions a student has met least, so the whole bank comes round before any question comes round a third time."),
+          qrewzi: y("Review cards bring each concept back 1, 3, 7, 14 and 30 days after it's learnt, and a question missed in practice puts its card back to the next day. Practice tests deal the missed questions first, then the ones met least."),
           kahoot: p("Learn mode is described as spaced repetition; how it schedules reviews is not documented.", ["k-study"]),
           blooket: n("Not found."),
           gimkit: n("Missed questions come back within a game; spacing over days: not found.", ["g-repeat"]),
@@ -345,7 +345,7 @@ export const GROUPS: Group[] = [
         label: "A real quiz or test mode",
         why: "One attempt, a time limit and a quiet screen let the teacher see what each student knows on their own.",
         cells: {
-          qrewzi: y("One attempt, fifty minutes, no marks until the end; leaving the screen pauses the test until you unlock it. Quiz and test codes are on Pro."),
+          qrewzi: y("One attempt, a different paper for every student, 50 minutes on each student's own clock, no marks until they hand it in; leaving the screen pauses the test for a wait that grows each time, and is recorded. Quiz and test codes are on Pro."),
           kahoot: p("Assignments with a deadline and question timers; the app's Test mode is for a student's own practice.", ["k-assign", "k-app-study"]),
           blooket: n("Not found: every mode is a game.", ["b-modes"]),
           gimkit: n("Not found: every mode is a game.", ["g-options"]),
@@ -358,7 +358,7 @@ export const GROUPS: Group[] = [
         label: "Accommodations",
         why: "Read-aloud, extra time and fewer choices let a student show what they know rather than how fast they read.",
         cells: {
-          qrewzi: p("A student marked IEP drags words into the blanks, gets a bank of jot notes and half the word target. No read-aloud or per-student extra time."),
+          qrewzi: p("A student marked IEP gets fewer questions, drags words into the blanks, can build written answers from points, gets a bank of jot notes and half the word target, and top-up questions if they finish early. No read-aloud or per-student extra time."),
           kahoot: p("Read-aloud in the app for everyone; question timers up to four minutes, or no limit in Accuracy mode; a higher-contrast option.", ["k-read", "k-access", "k-accuracy"]),
           blooket: p("Questions and answers read aloud, turned on by the student.", ["b-tts"]),
           gimkit: p("Read to Me reads questions and answers aloud in live games.", ["g-read"]),
@@ -437,7 +437,7 @@ export const GROUPS: Group[] = [
         label: "Kinds of activity",
         why: "Different kinds of task make students use the same idea in different ways.",
         cells: {
-          qrewzi: y("85+ task types: sorting, ordering, matching, timelines, drawing, photos, acting, debates, puzzles and quizzes."),
+          qrewzi: y("90+ task types: sorting, ordering, matching, timelines, drawing, photos, acting, debates, puzzles and quizzes."),
           kahoot: y("13 question types plus slides; several on paid plans.", ["k-types", "k-plans"]),
           blooket: p("Two question types: multiple choice and typed answer.", ["b-types"]),
           gimkit: p("Multiple choice and typed answers, and drawing in Draw That.", ["g-kit", "g-text", "g-draw"]),
@@ -481,7 +481,7 @@ export const BETTER: { id: ToolId; body: string; src?: string[] }[] = [
   { id: "blooket", body: "For students who will happily replay a set at home for the game itself, Blooket has around twenty game worlds, homework with no student accounts, and a free plan for up to 60 players.", src: ["b-modes", "b-accounts", "b-plans"] },
   { id: "gimkit", body: "For drilling a set until it sticks, Gimkit brings back each student's missed questions in every game, with nothing to set up, while each student plays at their own pace.", src: ["g-repeat", "g-home"] },
   { id: "wayground", body: "For formal assessment with accommodations (extra time, read-aloud, fewer answer choices, translation) and question types that follow state tests, Wayground offers far more than Qrewzi does.", src: ["w-access", "w-common"] },
-  { id: "quizlet", body: "For a student memorizing terms on their own over weeks, Quizlet's Spaced Repetition schedules each card's next review by how well it was remembered. Qrewzi has no review schedule.", src: ["q-spaced"] },
+  { id: "quizlet", body: "For a student memorizing terms on their own over weeks, Quizlet's Spaced Repetition schedules each card's next review by how well it was remembered. Qrewzi's review cards space a unit's concepts over days too, but only on a teacher's study code.", src: ["q-spaced"] },
 ];
 
 // ---------------------------------------------------------------- the research
