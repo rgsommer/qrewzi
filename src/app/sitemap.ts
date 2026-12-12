@@ -19,7 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     p("/",              1.0, "weekly", dec12),
-    p("/escape-rooms",  0.95, "weekly"),
+    p("/escape-rooms",  0.95, "weekly", dec12),
     // The pages that answer a teacher's question in so many words.
     p("/classroom-scavenger-hunt", 0.95, "monthly"),
     p("/qr-code-scavenger-hunt", 0.9, "monthly"),

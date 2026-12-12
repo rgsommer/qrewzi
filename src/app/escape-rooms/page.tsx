@@ -246,6 +246,8 @@ export default function EscapeRoomsPage() {
             <Diff title="🗣️ Screens that make them talk" body="When phones are grouped, the ones not in play each hold a clue only that phone has — a note to unfold, a card to turn, a sketch to search — so the group has to say it out loud." />
             <Diff title="🔍 Things to examine" body="A book opened at its ribbon, dice to roll, a stopped clock, a letter held to the candle, writing read in a mirror, a torn photo to piece together, a drawer that takes the key from another station." />
             <Diff title="📖 Everyone starts together" body="Nothing is dealt until every device says it's ready. The case opens a chapter at a time: each chapter's stations are shared out among the groups, and opening its locks brings the next one to every device." />
+            <Diff title="⏳ Hints that watch the clock" body="With an end time set, Qrewzi watches each team's pace. Falling behind, they're told which lock to work on next and what it still needs; near the end and still far off, a letter of the answer or a missing piece lands in the satchel. You can switch it off." />
+            <Diff title="🧭 A tour, and a word at every lock" body="The first time a device plays an escape room, a short tour points out the satchel, the locks, the case board and the hints. Every lock opened — on any phone — says what it held and what to work out now." />
             <Diff title="🏠 One case, or teams racing" body="Eight or fewer work one case together; a bigger group races in teams of up to six, each its own case. The opening briefing says which, how many teams, and who is on yours." />
             <Diff title="🗺️ Places, or each team its own map" body="A small group can print the case's places — the Study, the Card Table — on its 8 cards. A big one uses the usual Qrewzi slips, any number of rooms: each team's phones say which slip is which of its places, spread so no two teams crowd one slip." />
             <Diff title="👥 How many rooms?" body="Type how many are coming and Qrewzi says: 24 players make four teams of six and can play in one room; 30 need at least two; four rooms give every team slips of its own." />
@@ -316,7 +318,7 @@ export default function EscapeRoomsPage() {
             />
             <Diff
               title="A hint when they're stuck"
-              body="Each team can call for a hint — three to a room, each a little stronger than the last, for a small cost in points. You see every call, and can approve it, write your own, or send one unasked."
+              body="Each team can call for a hint — three to a room, each a little stronger than the last, for a small cost in points. You see every call, and can approve it, write your own, or send one unasked — and Qrewzi sends one of its own when a team falls behind the clock."
             />
             <Diff
               title="Next to no prep"
