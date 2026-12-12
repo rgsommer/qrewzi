@@ -147,7 +147,7 @@ const jsonLd = {
         "Each student's own grade in team play, from the turns they held the device, with an Edsby CSV",
         "Study practice at home: Study Buddies, trivia rounds, a words sheet and written answers marked",
         "Study & Test: a study code, a quiz code and a test code for every set — practice tests that bring each student's mistakes back first, a Study Guide, Learn it lessons and review cards, and a jar of gold good answers fill",
-        "Studying students come back to: study pets kept alive by practising, avatars, partner games, face-off runs against classmates' times and three-week study tournaments",
+        "Studying students come back to: study pets kept well by practising, avatars, partner games, face-off runs against classmates' times and three-week study tournaments",
         "Quizzes and tests that mark themselves: a different paper for every student, no copy and paste, a pause each time they leave the screen, provisional grades the teacher reviews, and an Edsby import file",
       ],
     },
