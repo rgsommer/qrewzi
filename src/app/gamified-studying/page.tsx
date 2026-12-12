@@ -38,7 +38,7 @@ export default function GamifiedStudyingPage() {
       title="Studying they come back to: gold, pets and a tournament."
       answer={[
         "Students practise more when practice gives something back. On a Qrewzi study code, every good answer drops gold into a jar. The gold buys jokes and riddles, avatar pieces, dark mode and an egg to hatch a pet — and the pet stays well only while they keep practising.",
-        "It's built on real practice, not on tapping: coins come from answers marked right, and more from better written ones; a practice test stops earning once a student has been away from the screen for two minutes or more; and a tournament caps each day's points, so a marathon doesn't win it. You see who practised, for how long, and what it did for the test.",
+        "It's built on real practice, not on tapping: coins come from answers marked right — more from better written ones — and a few small bonuses, like studying with someone again; a practice test stops earning once a student has been away from the screen for two minutes or more; and a tournament caps each day's points, so a marathon doesn't win it. You see who practised, for how long, and what it did for the test.",
       ]}
       primary={{ href: "https://set.qrewzi.com/signup", label: "Join for free" }}
       note="On phones, tablets and Chromebooks. Students sign in with their name and a PIN — no email, no accounts, nothing to install."
@@ -66,7 +66,7 @@ export default function GamifiedStudyingPage() {
       faqTitle="Gamified studying, answered"
       faq={[
         { q: "Does gold count toward grades?", a: "No. Gold, pets, trophies and tournament points are never marks. What practice gives your gradebook is the study mark: each student's best practice test, or best practice quiz at 75%, plus a bonus for practice quizzes finished at 80% or better." },
-        { q: "Can a student just tap through for gold?", a: "Coins come only from answers marked right, and more from better written ones. A practice test stops earning once they've been away from the screen for two minutes or more, quizzes and tests drop no gold, and tournament points are capped each day." },
+        { q: "Can a student just tap through for gold?", a: "Coins come from answers marked right — more from better written ones — and a few small bonuses, like studying with someone again; nothing comes from tapping. A practice test stops earning once they've been away from the screen for two minutes or more, quizzes and tests drop no gold, and tournament points are capped each day." },
         { q: "What happens to a pet that isn't looked after?", a: "A day with no practice costs it. After three hungry days in a row it wanders to the yard of a classmate who practised that day, until a practice part brings it home. If its health runs out it goes to the pet shelter to get better — it never dies — and a classmate can give it a new home. Over a holiday, you can pause the pets." },
         { q: "Do students see each other's names?", a: "No. On the class board, in tournaments, partner games, face-off runs and messages, classmates appear by a board name like Swift Otter, never a real name. You see the real names." },
         { q: "Can students message each other?", a: "Only if you turn messages on. Then they can message classmates on the same study code by board name, at a gold a word; every message is checked before it's sent, and you can read every one." },
