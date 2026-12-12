@@ -54,7 +54,7 @@ const DETAIL: Record<string, { lead: string; steps: string[]; bestFor: string; e
       "Every device is one player, so each player needs a device of their own.",
       "Every player is paired with someone they've met least, and the pair is sent to a station.",
       "When both have scanned, they play one of five games on questions new to both: a quiz race, where the first right answer takes each question; Connect Four or Tic-Tac-Toe, where every piece is a right answer; a buzz race — buzz in, the clock stops, type the answer; or Brain Blitz head to head, the same clues against one minute.",
-      "The games go round so nobody plays the same one twice running, and every duel is worth the same points. You tick which games the room plays.",
+      "The games go round so every player meets each one, rarely the same one twice running, and every duel is worth the same points. You tick which games the room plays.",
       "The moment a duel ends, its players are paired again with whoever is free — nobody waits for the rest of the room. An opponent who isn't at the station a minute after the invite loses that duel by default. You set the questions per duel, and can re-pair everyone at any time.",
     ],
     bestFor: "A room where everyone has a device, and a set with plenty of questions.",

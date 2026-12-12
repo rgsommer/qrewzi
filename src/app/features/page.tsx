@@ -30,7 +30,7 @@ export const metadata = pageMetadata({
 const MODE_BODY: Record<string, string> = {
   troopers: "The main game. Teams go station to station through the set in order, scanning each station's QR code to open its task.",
   raiders: "Teams raid a grid of mystery boxes, picking their next one. Every box hides a task; some challenge another team head-to-head.",
-  duels: "Every player on their own device, paired 1-on-1, and with someone new the moment a duel ends. Each duel is one of five games — a quiz race, Connect Four, Tic-Tac-Toe, a buzz race or Brain Blitz head to head — rotated so nobody plays the same one twice running.",
+  duels: "Every player on their own device, paired 1-on-1, and with someone new the moment a duel ends. Each duel is one of five games — a quiz race, Connect Four, Tic-Tac-Toe, a buzz race or Brain Blitz head to head — rotated so every player meets each one.",
   faceoff: "No tasks: the whole game is face-offs on the projector. The room splits into Red and Blue for rounds of rapid questions; every device answers, faster right answers earn extra, and the middle round is Connect Four. Best of five, or rounds planned to end on your end time.",
   arena: "Everyone at their own device and seat, every player for themself, through the set in order. Tasks a seated player can't do are left out and listed, spoken debates become typed ones, and 🔥 Best Streak and 💡 Deep Thinker trophies change hands.",
 };
