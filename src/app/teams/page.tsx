@@ -151,7 +151,7 @@ export default function TeamsPage() {
             <Mini title="Players and a host" body="The join screen, the waiting screen and the finish all talk to grown-ups." />
             <Mini title="Nobody signs in" body="No accounts, no emails collected from players, no app to install." />
             <Mini title="Nothing graded" body="Points are for the game. The report is yours: who took part and how the teams did." />
-            <Mini title="Mixed on purpose" body="Teams of a few to a phone, departments as houses, face-offs between teams that never talk." />
+            <Mini title="Mixed on purpose" body="Teams of a few to a phone, departments as houses, and a face-off that splits the whole room into two sides." />
           </div>
         </div>
       </section>

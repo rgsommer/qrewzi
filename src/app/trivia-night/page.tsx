@@ -144,7 +144,7 @@ export default function TriviaNightPage() {
             <Extra emoji="🔮" title="Mystery clues" body="Clue cards turn up through the night. The teams that remember them crack the challenge at the end." />
             <Extra emoji="🏃" title="Mad Dash" body="One runner at a time scans the stations in order. Fastest team wins." />
             <Extra emoji="🙌" title="Stretch breaks & motion missions" body="Themed to the topic — march round the walls of Jericho, follow the star, run to the empty tomb." />
-            <Extra emoji="⚔️" title="Face-offs" body="On by default: now and then two teams go head-to-head for bonus points." />
+            <Extra emoji="⚔️" title="A face-off" body="On by default: with four teams or more, once a night the room splits into two sides for a few rapid questions — faster right answers earn extra." />
           </div>
         </div>
       </section>
