@@ -12,6 +12,14 @@
 // hand, no sign-up (play.qrewzi.com's demo, in a room of their own). The rest
 // of the page follows as before.
 //
+// 2026-12-12 (owner: "304 emails, 19 page visits, 1 demo"): 18 of 19 visitors left without doing
+// anything. The page read as a brochure — on a phone the one button was below a heading and a
+// 50-word paragraph. Now the first screen is one heading, one line and one button (their game, or
+// the demo), and the second thing is an ask a busy teacher answers in five seconds: "Want one
+// for the unit you're teaching right now?" — the unit typed, sent to POST /outreach/hello/ask
+// (backend engine noteAsk: warm, follow-ups stop, Richard is emailed and makes it). The rest —
+// the video, the three points, the price, why Richard built it — follows for anyone who wants it.
+//
 // Their name comes from GET api.curriculate.net/outreach/hello?t=, and the
 // page tells the server it was seen (POST /outreach/hello/seen) only after a
 // few seconds on a visible screen: school link scanners fetch the page but do
@@ -26,7 +34,7 @@ type Sample = { title?: string; subject?: string; grade?: string; unit?: string;
 // for a party planner, a venue or a community events coordinator (role "party") — whose emails are
 // about an escape room for their group's night, and whose page points at the ready-made murder
 // mysteries (`partyRoomsUrl`, qrewzi.com/murder-mystery-party).
-type Hello = { firstName?: string; organisation?: string; demoUrl?: string; talkUrl?: string; fromName?: string; sample?: Sample; audience?: "school" | "workplace" | "youth"; page?: "youth" | "party"; partyRoomsUrl?: string };
+type Hello = { firstName?: string; organisation?: string; demoUrl?: string; talkUrl?: string; fromName?: string; sample?: Sample; audience?: "school" | "workplace" | "youth"; page?: "youth" | "party"; partyRoomsUrl?: string; canAsk?: boolean; asked?: boolean };
 
 // The page a workplace reader lands on must not undo the email that sent
 // them. Their email is written with a host, a group and a session (backend
@@ -37,6 +45,7 @@ type Hello = { firstName?: string; organisation?: string; demoUrl?: string; talk
 const COPY = {
   school: {
     eyebrow: "For schools",
+    lede: "Your lesson becomes a team game the whole class plays — on any phone, tablet or Chromebook.",
     intro: "A teacher types one line about the lesson. Qrewzi turns it into a team game the whole class plays — a scavenger hunt around the room, an escape room or a trivia round — on any phone, tablet or Chromebook. From the same set, students study for the test, alone or with a partner, and you give the quiz and the test.",
     demoNote: "The demo opens the projector\u2019s view in your browser. Join it from your phone \u2014 or, with no phone to hand, in another tab \u2014 and you\u2019re playing in under a minute. At the end you see what the teacher sees: every team\u2019s answers, marked.",
     videoAlt: "A class rotating between Qrewzi stations while the projector keeps score",
@@ -48,6 +57,7 @@ const COPY = {
   },
   workplace: {
     eyebrow: "For teams",
+    lede: "Your topic becomes a team game the room plays together, on the phones people already have.",
     intro: "You type one line about the topic \u2014 the new policy, the product, the safety briefing. Qrewzi turns it into a team game the room plays together \u2014 a scavenger hunt around the venue, an escape room or a trivia round \u2014 on the phones people already have.",
     demoNote: "The demo opens the host\u2019s view in your browser. Join it from your phone \u2014 or, with no phone to hand, in another tab \u2014 and you\u2019re playing in under a minute. At the end you see what the host sees: every team\u2019s answers, marked.",
     videoAlt: "Teams rotating between Qrewzi stations while the main screen keeps score",
@@ -60,6 +70,7 @@ const COPY = {
   // A youth leader: their youth night, never a lesson or a test.
   youth: {
     eyebrow: "For youth nights",
+    lede: "A Bible story or a theme becomes a game your group plays together — an escape room, a hunt or a trivia night.",
     intro: "You type one line about the night — a Bible story, a theme, the series you’re in. Qrewzi turns it into a team game the group plays together — an escape room they solve together, a scavenger hunt around the building or a Bible trivia night — on the phones they already have.",
     demoNote: "The demo opens in your browser. Join it from your phone — or, with no phone to hand, in another tab — and you’re playing in under a minute. At the end you see what the leader sees: every team’s answers, marked.",
     videoAlt: "Teams rotating between Qrewzi stations while the main screen keeps score",
@@ -73,6 +84,7 @@ const COPY = {
   // A party planner, a venue, a church's or community centre's events coordinator.
   party: {
     eyebrow: "For parties and group nights",
+    lede: "A murder mystery or any theme becomes a game the guests solve together, on their own phones.",
     intro: "Pick a ready-made murder mystery, or type one line about the theme. Qrewzi turns it into a game the guests play together — an escape room the whole group solves, a hunt around the venue or a trivia round — on the phones they already have.",
     demoNote: "The demo opens in your browser. Join it from your phone — or, with no phone to hand, in another tab — and you’re playing in under a minute. At the end you see what the host sees: every team’s answers, marked.",
     videoAlt: "Teams rotating between Qrewzi stations while the main screen keeps score",
@@ -124,53 +136,58 @@ export default function HelloPage() {
   const sample = hello.sample && /^https:\/\/play\.qrewzi\.com\//.test(hello.sample.playUrl || "") ? hello.sample : null;
   const made = sample ? [sample.grade ? `Grade ${sample.grade}` : "", sample.subject].filter(Boolean).join(" ") : "";
 
+  const hi = first ? `${first}, ` : "";
+  // Only once the server has said this person may ask (a school, not blocked).
+  const showAsk = !!token && hello.canAsk === true;
+
   return (
     <>
-      {sample ? (
-        <section className="section" style={{ paddingTop: "clamp(40px, 6vw, 88px)", paddingBottom: 0 }}>
-          <div className="container" style={{ maxWidth: 1080 }}>
-            <div className="card" style={{ padding: "clamp(24px, 4vw, 44px)", borderWidth: 3 }}>
-              <div className="eyebrow">Made for you</div>
-              <h1 style={{ marginTop: 12 }}>
-                {first ? <>{first}, here&rsquo;s a game made from {made || "your subject"}.</> : <>Here&rsquo;s a game made from {made || "your subject"}.</>}
-              </h1>
-              {sample.unit ? (
-                <p style={{ marginTop: 14, fontSize: 20, color: "var(--slate)", maxWidth: "52ch", lineHeight: 1.5 }}>
-                  {sample.unit} — {sample.tasks ? `${sample.tasks} short tasks` : "short tasks"} of different kinds, marked as you answer, the way a class plays them. On this phone or laptop, in a couple of minutes.
+      {/* The first screen: one heading, one line, one button — nothing to read before it. */}
+      <section className="section" style={{ paddingTop: "clamp(28px, 5vw, 72px)", paddingBottom: 0 }}>
+        <div className="container" style={{ maxWidth: 760 }}>
+          <div className="card" style={{ padding: "clamp(22px, 4vw, 40px)", borderWidth: 3 }} data-testid="hello-hero">
+            <div className="eyebrow">{sample ? "Made for you" : org ? `For ${org}` : copy.eyebrow}</div>
+            {sample ? (
+              <>
+                <h1 style={{ marginTop: 10, fontSize: "clamp(30px, 5vw, 48px)" }}>
+                  {hi ? <>{first}, your {made ? `${made} ` : ""}game is ready.</> : <>Your {made ? `${made} ` : ""}game is ready.</>}
+                </h1>
+                <p style={{ marginTop: 12, fontSize: 19, color: "var(--slate)", lineHeight: 1.45 }}>
+                  {sample.tasks ? `${sample.tasks} short tasks` : "Short tasks"}{sample.unit ? ` on ${sample.unit}` : ""}, the way a class plays them. Two minutes on this phone or laptop — no sign-up.
                 </p>
-              ) : null}
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 26 }}>
-                <a href={sample.playUrl} className="btn btn-primary" style={{ fontSize: 20 }}>
-                  Play it — no sign-up →
+                <a href={sample.playUrl} className="btn btn-primary" style={{ fontSize: 21, marginTop: 22, width: "100%", justifyContent: "center" }} data-testid="hello-play">
+                  ▶ Play it now
                 </a>
-              </div>
-            </div>
+              </>
+            ) : (
+              <>
+                <h1 style={{ marginTop: 10, fontSize: "clamp(30px, 5vw, 48px)" }}>
+                  {first ? <>Hi {first} — see it play in one&nbsp;minute.</> : <>See Qrewzi play in one&nbsp;minute.</>}
+                </h1>
+                <p style={{ marginTop: 12, fontSize: 19, color: "var(--slate)", lineHeight: 1.45 }}>{copy.lede}</p>
+                <a href={demoHref} className="btn btn-primary" style={{ fontSize: 21, marginTop: 22, width: "100%", justifyContent: "center" }} data-testid="hello-demo">
+                  ▶ Try it — no sign-up
+                </a>
+              </>
+            )}
           </div>
-        </section>
-      ) : null}
-      <section className="section" style={{ paddingTop: "clamp(40px, 6vw, 88px)", paddingBottom: "clamp(24px, 3vw, 40px)" }}>
+          {showAsk ? <AskForGame token={token} first={first} already={!!hello.asked} /> : null}
+        </div>
+      </section>
+
+      <section className="section" style={{ paddingTop: "clamp(32px, 5vw, 64px)", paddingBottom: "clamp(24px, 3vw, 40px)" }}>
         <div className="container" style={{ maxWidth: 1080 }}>
           <div className="hello-grid">
             <div>
-              <div className="eyebrow">{org ? `For ${org}` : copy.eyebrow}</div>
-              {sample ? (
-                // The game leads the page; this is the page's second heading.
-                <h2 style={{ marginTop: 12 }}>And here&rsquo;s Qrewzi in one&nbsp;minute.</h2>
-              ) : (
-                <h1 style={{ marginTop: 12 }}>
-                  {first ? <>Hi {first},<br />here&rsquo;s Qrewzi in one&nbsp;minute.</> : <>Here&rsquo;s Qrewzi in one&nbsp;minute.</>}
-                </h1>
-              )}
-              <p style={{ marginTop: 20, fontSize: 20, color: "var(--slate)", maxWidth: "46ch", lineHeight: 1.5 }}>
+              <h2 style={{ marginTop: 0 }}>Qrewzi in one&nbsp;minute.</h2>
+              <p style={{ marginTop: 16, fontSize: 18, color: "var(--slate)", maxWidth: "46ch", lineHeight: 1.55 }}>
                 {copy.intro}
               </p>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 28 }}>
-                <a href={demoHref} className="btn btn-primary" style={{ fontSize: 18 }}>
-                  Try the live demo — no sign-up →
-                </a>
-                <a href={talkHref} className="btn btn-secondary">
-                  Talk to Richard for 15 minutes
-                </a>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 22 }}>
+                {sample ? (
+                  <a href={demoHref} className="btn btn-secondary">See the teacher&rsquo;s side of the demo →</a>
+                ) : null}
+                <a href={talkHref} className="btn btn-ghost">Talk to Richard for 15 minutes</a>
               </div>
               <p style={{ marginTop: 14, fontSize: 14, color: "var(--slate)" }}>
                 {copy.demoNote}
@@ -254,8 +271,8 @@ export default function HelloPage() {
             <p style={{ marginTop: 6, fontSize: 18 }}>— Richard</p>
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 28, justifyContent: "center" }}>
-            <a href={demoHref} className="btn btn-primary" style={{ fontSize: 18 }}>
-              Try the live demo — no sign-up →
+            <a href={sample ? sample.playUrl : demoHref} className="btn btn-primary" style={{ fontSize: 18 }}>
+              {sample ? "▶ Play your game — no sign-up" : "▶ Try it — no sign-up"}
             </a>
             <a href={talkHref} className="btn btn-ghost">
               Or talk for 15 minutes
@@ -269,5 +286,65 @@ export default function HelloPage() {
         </div>
       </section>
     </>
+  );
+}
+
+// "Want one for the unit you're teaching right now?" — the five-second answer the emails never
+// asked for. Sends the unit to POST /outreach/hello/ask; the backend makes them warm, stops the
+// follow-ups and emails Richard, who makes the game and sends the link.
+function AskForGame({ token, first, already }: { token: string; first?: string; already: boolean }) {
+  const [unit, setUnit] = useState("");
+  const [grade, setGrade] = useState("");
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "error">(already ? "sent" : "idle");
+  const [why, setWhy] = useState("");
+  useEffect(() => { if (already) setState("sent"); }, [already]);
+
+  async function send(e: React.FormEvent) {
+    e.preventDefault();
+    if (unit.trim().length < 2) { setWhy("Type the unit you're teaching — a few words is plenty."); return; }
+    setState("sending"); setWhy("");
+    try {
+      const r = await fetch(`${API}/outreach/hello/ask`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ t: token, unit, grade }) });
+      const j = await r.json().catch(() => null);
+      if (j && j.ok) setState("sent");
+      else { setState("error"); setWhy((j && j.error) || "That didn't send — try again in a moment."); }
+    } catch {
+      setState("error"); setWhy("That didn't send — check the connection and try again.");
+    }
+  }
+
+  const box: React.CSSProperties = { width: "100%", padding: "12px 14px", fontSize: 17, borderRadius: 12, border: "2px solid var(--navy)", background: "#fff", color: "var(--navy)", boxSizing: "border-box" };
+
+  if (state === "sent") {
+    return (
+      <div className="card" style={{ padding: "clamp(20px, 3vw, 28px)", marginTop: 18 }} data-testid="hello-asked">
+        <div className="eyebrow">On its way</div>
+        <p style={{ marginTop: 8, fontSize: 18, lineHeight: 1.5 }}>
+          Thanks{first ? `, ${first}` : ""} — I&rsquo;ll make it and email you the link, usually within a school day. — Richard
+        </p>
+      </div>
+    );
+  }
+  return (
+    <form onSubmit={send} className="card" style={{ padding: "clamp(20px, 3vw, 28px)", marginTop: 18 }} data-testid="hello-ask">
+      <h2 style={{ margin: 0, fontSize: "clamp(22px, 3vw, 28px)" }}>Want one for the unit you&rsquo;re teaching right now?</h2>
+      <p style={{ marginTop: 8, fontSize: 16, color: "var(--slate)", lineHeight: 1.5 }}>
+        Tell me the unit and I&rsquo;ll make the game and email you the link. Free, nothing to sign up for.
+      </p>
+      <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) 110px", gap: 10, marginTop: 14 }}>
+        <label style={{ display: "block" }}>
+          <span className="sr-only">Unit</span>
+          <input value={unit} onChange={(e) => setUnit(e.target.value)} maxLength={160} placeholder="e.g. Fractions, or New France" style={box} aria-label="The unit you're teaching" data-testid="hello-ask-unit" />
+        </label>
+        <label style={{ display: "block" }}>
+          <span className="sr-only">Grade</span>
+          <input value={grade} onChange={(e) => setGrade(e.target.value)} maxLength={30} placeholder="Grade" style={box} aria-label="Grade (optional)" data-testid="hello-ask-grade" />
+        </label>
+      </div>
+      <button type="submit" className="btn btn-secondary" style={{ marginTop: 12, fontSize: 18 }} disabled={state === "sending"} data-testid="hello-ask-send">
+        {state === "sending" ? "Sending…" : "Make me one →"}
+      </button>
+      {why ? <p role="alert" style={{ marginTop: 10, color: "var(--coral-deep)", fontSize: 15 }}>{why}</p> : null}
+    </form>
   );
 }
