@@ -26,6 +26,8 @@ export default function GuidePage({
   faqTitle,
   faq,
   related,
+  note = "On phones, tablets and Chromebooks. Students join with a room code — no accounts, nothing to install.",
+  closingTitle = "Describe the lesson. Press Start.",
 }: {
   eyebrow: string;
   title: string;
@@ -41,6 +43,10 @@ export default function GuidePage({
   faqTitle: string;
   faq: FaqItem[];
   related: GuideLink[];
+  /** The small line under the buttons: how students get in. */
+  note?: string;
+  /** The last section's heading. */
+  closingTitle?: string;
 }) {
   return (
     <>
@@ -59,7 +65,7 @@ export default function GuidePage({
             <a href={secondary.href} className="btn btn-secondary">{secondary.label}</a>
           </div>
           <p style={{ marginTop: 16, fontSize: 13, color: "var(--slate)" }}>
-            On phones, tablets and Chromebooks. Students join with a room code — no accounts, nothing to install.
+            {note}
           </p>
         </div>
       </section>
@@ -134,7 +140,7 @@ export default function GuidePage({
       {/* ============================ NEXT ============================ */}
       <section className="section" style={{ background: "var(--navy)", color: "var(--cream)" }}>
         <div className="container" style={{ textAlign: "center", maxWidth: 760 }}>
-          <h2 style={{ color: "var(--cream)" }}>Describe the lesson. Press Start.</h2>
+          <h2 style={{ color: "var(--cream)" }}>{closingTitle}</h2>
           <p style={{ marginTop: 16, fontSize: 17, color: "var(--cream)", opacity: 0.9 }}>
             Your first three months of everything are free, no card needed. After that, carry on with the
             Free plan or choose a paid one.
