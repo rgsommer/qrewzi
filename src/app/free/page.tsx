@@ -236,13 +236,13 @@ export default function FreePage() {
             }}
           >
             <Feat title="Zero prep" body="A sentence becomes a 45-minute game." />
-            <Feat title="85+ task types" body="Sort, mind-map, speech, movement." />
+            <Feat title="90+ task types" body="Sort, mind-map, speech, movement." />
             <Feat title="GameMaster projector" body="Live leaderboard, heat map, celebrations." />
             <Feat title="Grades + reports" body="Each student's own grade, and a parent-ready recap at the bell." />
             <Feat title="Any device" body="Phones, Chromebooks, tablets together." />
             <Feat title="Outside, too" body="ImagineIt photo hunts, and play that carries on when the Wi-Fi drops." />
             <Feat title="Study at home" body="Practice with Study Buddies, trivia rounds and a words sheet." />
-            <Feat title="Three game modes" body="Qrewzers, Raiders or Duels — same set." />
+            <Feat title="Five game modes" body="Qrewzers, Raiders, Duels, Face-off or Solo Arena — same set." />
           </div>
         </div>
       </section>

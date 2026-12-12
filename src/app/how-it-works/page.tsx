@@ -22,7 +22,7 @@ export default function HowItWorks() {
           <Step
             n={1}
             title="Describe the lesson"
-            body="One line — 'water cycle for grade 5,' 'Macbeth Act 3,' 'Grade 8 slope-intercept form.' Qrewzi builds a set from a mix of its 85+ task types — sorts, sequences, mind maps, motion missions, speech, role-play — tuned to the topic and grade. Or skip the typing: a Quick Start preset, or a trivia night dealt from a checked question bank."
+            body="One line — 'water cycle for grade 5,' 'Macbeth Act 3,' 'Grade 8 slope-intercept form.' Qrewzi builds a set from a mix of its 90+ task types — sorts, sequences, mind maps, motion missions, speech, role-play — tuned to the topic and grade. Or skip the typing: a Quick Start preset, or a trivia night dealt from a checked question bank."
           />
           <Step
             n={2}
@@ -32,7 +32,7 @@ export default function HowItWorks() {
           <Step
             n={3}
             title="Pick a mode"
-            body="Qrewzers: teams go station to station, through the set in order. Raiders: teams pick which mystery box to raid next. Duels: every player on their own device, paired 1-on-1, and with someone new after every duel. Add Builder to Qrewzers or Raiders and every task adds a layer to the team's build."
+            body="Qrewzers: teams go station to station, through the set in order. Raiders: teams pick which mystery box to raid next. Duels: every player on their own device, paired 1-on-1 for a quiz race, Connect Four, Tic-Tac-Toe, a buzz race or Brain Blitz, and with someone new after every duel. Face-off: the whole room in two sides, rapid rounds on the projector. Solo Arena: everyone at their own seat, every player for themself. Add Builder to Qrewzers, Raiders or Solo Arena and every task adds a layer to the build."
             link={{ href: "/game-modes", label: "Compare the game modes" }}
           />
           <Step
@@ -43,7 +43,7 @@ export default function HowItWorks() {
           <Step
             n={5}
             title="Run the room"
-            body="The projector shows the GameMaster dashboard — live leaderboard, station heat map, team streaks, celebrations. You referee. Face-offs, a house showdown and the pause button are one click away, and Catch Qrew turns up on its own."
+            body="The projector shows the GameMaster dashboard — live leaderboard, station heat map, team streaks, celebrations. You referee. A house showdown and the pause button are one click away; the face-off and Catch Qrew turn up on their own."
           />
           <Step
             n={6}

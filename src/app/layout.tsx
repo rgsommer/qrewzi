@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     "classroom escape room", "AI escape room generator", "Breakout EDU alternative",
     "classroom trivia night", "Bible trivia game", "house points game", "team building classroom game",
     "classroom games", "Kahoot alternative", "Blooket alternative", "live classroom activities",
-    "classroom game modes", "1v1 classroom quiz game", "mystery box classroom game",
+    "classroom game modes", "1v1 classroom quiz game", "mystery box classroom game", "whole class face-off game",
     "youth group games", "church youth group activities", "small group prayer activity",
     "team-based learning", "station rotation", "QR code learning", "multi-room scavenger hunt",
     "interactive lessons", "K-12 game engine", "GameMaster dashboard",
@@ -37,6 +37,7 @@ export const metadata: Metadata = {
     "outdoor scavenger hunt", "outdoor photo scavenger hunt", "offline classroom game",
     "study buddy app", "trivia practice", "team grading",
     "practice tests for students", "online unit test", "gamified practice tests", "reward coins for good answers",
+    "gamified studying", "study tournament for students", "online test with anti-cheating",
   ],
   metadataBase: new URL("https://www.qrewzi.com"),
   // No canonical here: it would be inherited by every page that does not
@@ -50,7 +51,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Qrewzi — the classroom becomes the game",
     description:
-      "Live, room-wide team games from a one-line lesson. Three game modes, 85+ task types, any device, projector scoreboard, report at the bell. Your first three months free.",
+      "Live, room-wide team games from a one-line lesson. Five game modes, 90+ task types, any device, projector scoreboard, report at the bell, and study, quiz and test codes from every set. Your first three months free.",
     url: "https://www.qrewzi.com",
     siteName: "Qrewzi",
     type: "website",
@@ -68,7 +69,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Qrewzi — the classroom becomes the game",
     description:
-      "Live, room-wide team games from a one-line lesson. Three game modes, 85+ task types, any device, projector scoreboard, report at the bell. Your first three months free.",
+      "Live, room-wide team games from a one-line lesson. Five game modes, 90+ task types, any device, projector scoreboard, report at the bell, and study, quiz and test codes from every set. Your first three months free.",
     images: ["/og-image.png"],
   },
   robots: {
@@ -116,7 +117,7 @@ const jsonLd = {
       operatingSystem: "Web, Android, iOS",
       url: "https://www.qrewzi.com",
       description:
-        "Turns a one-line lesson into a live, room-wide team game for classrooms, trivia nights and youth groups. Teams move between QR stations on any device, played as Qrewzers, Raiders or Duels, or head outside for an ImagineIt photo hunt; play carries on when the Wi-Fi drops; the projector keeps score; each student's grade (for the teacher) and a parent-ready report arrive at the bell.",
+        "Turns a one-line lesson into a live, room-wide team game for classrooms, trivia nights and youth groups. Teams move between QR stations on any device, played as Qrewzers, Raiders, Duels, Face-off or Solo Arena, or head outside for an ImagineIt photo hunt; play carries on when the Wi-Fi drops; the projector keeps score; each student's grade (for the teacher) and a parent-ready report arrive at the bell.",
       publisher: { "@id": "https://www.qrewzi.com/#org" },
       offers: { "@type": "Offer", price: "0", priceCurrency: "CAD", description: "First three months free, no card needed" },
       installUrl: [
@@ -125,9 +126,10 @@ const jsonLd = {
       ],
       audience: { "@type": "EducationalAudience", educationalRole: "teacher" },
       featureList: [
-        "Three game modes: Qrewzers (station to station), Raiders (mystery boxes) and Duels (1-on-1 rounds)",
+        "Five game modes: Qrewzers (station to station), Raiders (mystery boxes), Duels (1-on-1 — a quiz race, Connect Four, Tic-Tac-Toe, a buzz race or Brain Blitz), Face-off (the whole room in two sides) and Solo Arena (every player at their own seat)",
         "Builder add-on: every task adds a layer to the team's build, with a Master Builder award",
-        "Face-offs: surprise team head-to-heads for bonus points",
+        "A face-off once a game: the whole room in two sides for rapid questions, faster right answers earning extra",
+        "Trophies that change hands: Best Streak and Deep Thinker",
         "Groups named for the lesson, or your school's houses, with a house showdown",
         "Trivia nights from nine checked question banks, or on your own topic",
         "Classroom escape rooms and quests generated from any lesson",
@@ -138,13 +140,15 @@ const jsonLd = {
         "FlipOut: nine face-down cards on the projector, flipped by right answers",
         "Prayer Rounds: small-group prayer times for churches and youth groups",
         "Multi-room hunts, or on-screen only with no walking",
-        "85+ task types beyond multiple choice",
+        "90+ task types beyond multiple choice",
         "GameMaster projector dashboard with a live leaderboard",
         "Phones, tablets and Chromebooks in one room",
         "A report after every session with grades for the teacher, Bloom's coverage and a note to parents",
         "Each student's own grade in team play, from the turns they held the device, with an Edsby CSV",
         "Study practice at home: Study Buddies, trivia rounds, a words sheet and written answers marked",
-        "Study & Test: a study code, a quiz code and a test code for every set — practice tests with feedback, a class board of personal bests and a pot of gold each student fills with good answers and spends on jokes, riddles and brain teasers, then one attempt at the test on students' own devices, paused if they leave the screen, marked on the server, with a provisional grade the teacher reviews and an Edsby import file",
+        "Study & Test: a study code, a quiz code and a test code for every set — practice tests that bring each student's mistakes back first, a Study Guide, Learn it lessons and review cards, and a jar of gold good answers fill",
+        "Studying students come back to: study pets kept alive by practising, avatars, partner games, face-off runs against classmates' times and three-week study tournaments",
+        "Quizzes and tests that mark themselves: a different paper for every student, no copy and paste, a pause each time they leave the screen, provisional grades the teacher reviews, and an Edsby import file",
       ],
     },
     {

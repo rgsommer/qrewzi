@@ -172,10 +172,10 @@ export default function HomePage() {
         <div className="container">
           <div className="eyebrow" style={{ textAlign: "center" }}>Game modes</div>
           <h2 style={{ textAlign: "center", marginTop: 12, marginBottom: 12 }}>
-            Three ways to play.
+            Five ways to play.
           </h2>
           <p style={{ textAlign: "center", color: "var(--slate)", marginBottom: 36, maxWidth: "60ch", marginLeft: "auto", marginRight: "auto" }}>
-            Pick one before you press Start. The projector and every device show its name, so your class learns them.
+            Pick one before you press Start — teams at the stations, every player 1-on-1, the whole room in two sides, or everyone at their seat. The projector and every device show its name, so your class learns them.
           </p>
           <div
             style={{
@@ -212,18 +212,21 @@ export default function HomePage() {
             <Feat title="🏆 Trivia nights" body="A whole trivia night from a checked question bank — Bible, history, the 1950s, Christmas, Easter and more — with mystery clues, a Mad Dash and stretch breaks between the rounds. On Pro, your own topic, written and checked in a minute or two." href="/trivia-night" />
             <Feat title="💭 Think-Pair-Share" body="Pairs of teams meet at a station: one shares an idea, the other writes down what it heard — then passes it on, from memory, to the next pair. Points for how much of each idea arrives." href="/think-pair-share" />
             <Feat title="👥 Groups & houses" body="The room splits into groups named for the lesson — Flames vs Doves for Pentecost — or your school's own houses. Every point counts for the group; a house showdown settles it." />
-            <Feat title="⚔️ Face-offs & surprises" body="Two teams pulled into a surprise head-to-head for bonus points, Qrew the fox popping up to be caught, and a village to defend when a dragon heads for the builds." href="/game-modes" />
+            <Feat title="⚔️ Face-offs & surprises" body="Once a game the room splits into two sides for rapid questions on the projector — faster right answers earn extra. Qrew the fox pops up to be caught, trophies change hands, and in Builder a dragon heads for the village." href="/game-modes" />
             <Feat title="🔐 Classroom escape rooms" body="Any lesson in 90 seconds as a mystery to crack — suspects from the unit, evidence at every station, a charge to prove — or a ready-made room. Teams racing or one case together, a case board on every device, and a notebook to fill in by pencil." href="/escape-rooms" />
             <Feat title="💼 Team days at work" body="Icebreakers, onboarding, kickoffs and offsites for a team at work — your industry, your words — with every player's screen speaking to adults." href="/teams" />
             <Feat title="🙏 Youth nights & Prayer Rounds" body="Fun nights for youth groups and camps, Bible trivia, and Prayer Rounds: small groups praying through your points, round by round." href="/youth-groups" />
-            <Feat title="🧩 85+ task types" body="Beyond multiple choice — sorts, mind maps, sequences, motion missions, speech recognition, script plays, role-play decks, live debates, mysterious images, museum artifacts, fake texts, and more." href="/features" />
+            <Feat title="🧩 90+ task types" body="Beyond multiple choice — sorts, mind maps, sequences, motion missions, speech recognition, script plays, role-play decks, live debates, mysterious images, museum artifacts, fake texts, and more." href="/features" />
             <Feat title="🌿 Wellbeing & SEL" body="A Nature Walk in a real forest or garden — imagine being there, breathe, then tap how you feel. Social-emotional role play on seven skills, calming puzzle breaks, and a guided Cross-Body Breath." href="/social-emotional-learning" />
             <Feat title="🌳 ImagineIt outdoor hunts" body="An outdoor photo scavenger hunt from your lesson: nature finds, then imagination prompts. No QR codes, a projector photo wall, and a class vote at the end." href="/imagineit" />
             <Feat title="☀️ Outside, and off the Wi-Fi" body="Station cards on fence posts and playground equipment. Outdoor mode saves the whole route on each device, and when the Wi-Fi drops most tasks play on — answers send when it's back." href="/features#offline" />
             <Feat title="📚 Study at home, with a buddy" body="Practice from your latest unit's terms, written answers marked, a words sheet for words not learned yet, trivia rounds — and Study Buddies to study together, duel or beat each other's score." href="/features#practice" />
-            <Feat title="📝 Study, quiz & test codes" body="Every set has three codes. Study alone or with a partner — practice tests in the shape of the real one, with a jar of gold that good answers fill, quick rounds and blank races; then the quiz and the test, one attempt on their own devices, paused if they leave the screen — marked for you, the grade yours to decide." href="/study-and-test" />
+            <Feat title="📝 Study, quiz & test codes" body="Every set is also a study set, a quiz and a test. Practice tests bring each student's mistakes back first; the quiz and the test give every student a different paper, marked as they hand it in — no copy and paste, and a pause when they leave the screen. The grade is yours to review." href="/study-and-test" />
+            <Feat title="🐾 Studying they come back to" body="A jar of gold that good answers fill, a pet kept alive by practising, an avatar of their own, partner games with classmates, and three-week study tournaments you start." href="/gamified-studying" />
+            <Feat title="🔒 Tests that are hard to cheat on" body="A different paper for each student, the answer key never on the device, a pause and a record every time they leave the screen, and answers that stay shut until every class has written it." href="/online-tests" />
             <Feat title="📺 GameMaster mode" body="Projector dashboard for the teacher — live leaderboard, station heat map, celebration confetti, kill-switch controls." />
             <Feat title="🏫 One room, several, or none" body="Stations around one classroom, a hunt across the gym, the library and the hall, or on-screen only — no scanning, no walking." />
+            <Feat title="🧑‍🏫 Ready for a sub" body="Share a set with a sub link and it carries your whole setup — mode, rooms, end time, groups and your notes. The sub presses Start; the report comes to you." />
             <Feat title="💻 Any device" body="Phones, Chromebooks, tablets. Hidden-QR laptop mode. Rooms mix devices seamlessly." />
             <Feat title="📄 Real reports" body="Every session ends with your report: each student's own grade — from the turns they held the device, blended with the team's — Bloom's coverage, the standards it touched, a note to parents and a class-chat blurb." href="/features#own-grades" />
           </div>
