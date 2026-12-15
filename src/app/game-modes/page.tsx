@@ -5,17 +5,18 @@ import { GAME_MODES, BUILDER } from "../components/gameModes";
 
 export const metadata = pageMetadata({
   path: "/game-modes",
-  title: "Game modes — Qrewzers, Raiders, Duels, Face-off and Solo Arena",
+  title: "Game modes — Qrewzers, Raiders, Duels, Face-off, Solo Arena, or let students choose",
   description:
-    "Five ways to play a Qrewzi set: Qrewzers (station to station), Raiders (pick your next mystery box), Duels (1-on-1 — a quiz race, Connect Four, Tic-Tac-Toe, a buzz race or Brain Blitz), Face-off (the whole room in two sides) and Solo Arena (every player at their own seat).",
-  socialTitle: "Five ways to play one set of questions",
+    "Five ways to play a Qrewzi set — Qrewzers (station to station), Raiders (mystery boxes), Duels (1-on-1), Face-off (the whole room in two sides, with special rounds like Connect Four, Tug of war and a Wager round) and Solo Arena — or Choose your way: one room code, each student picks how to play, one report.",
+  socialTitle: "Five ways to play one set of questions — or let students pick",
   socialDescription:
-    "Teams station to station, teams raiding mystery boxes, every player 1-on-1, the whole room in two sides on the projector, or everyone at their own seat. Pick the mode before you press Start.",
+    "Teams station to station, teams raiding mystery boxes, every player 1-on-1, the whole room in two sides on the projector, or everyone at their own seat. Or one room code, and each student chooses how to play.",
   keywords: [
     "classroom game modes", "1v1 classroom quiz game", "mystery box classroom game", "station rotation game",
     "team quiz game", "classroom duel game", "whole class face-off game", "solo quiz game for the classroom",
     "Connect Four review game", "buzzer quiz game for the classroom", "classroom building game", "classroom trophies",
-    "Kahoot alternative", "Blooket alternative",
+    "Kahoot alternative", "Blooket alternative", "let students choose how to play", "classroom game with student choice",
+    "Tug of war review game", "classroom wager game", "differentiated classroom game",
   ],
 });
 
@@ -67,12 +68,23 @@ const DETAIL: Record<string, { lead: string; steps: string[]; bestFor: string; e
       "No tasks are handed out: the game is rounds of face-offs, played off the projector.",
       "At Start the room splits into two sides — Red on the left of the screen, Blue on the right — balanced by players, not teams. A team that joins later goes to the smaller side.",
       "Each round is a few rapid questions from the set. Every device answers, and the side with the bigger share of its devices right takes the question. Every right answer earns +1, and the first right on each side +2 more.",
-      "The middle round is Connect Four: one player a side, picked at random until everyone has had a go, chooses the true statement of two, and a right pick drops a piece. Four in a row takes the round. (Rather not? Switch it off.)",
+      "Between the quiz rounds come special rounds: Connect Four, Tic-Tac-Toe, TapDance, Tug of war, a Buzzer showdown, a Wager round, King of the Hill, Race to tap and Time Thieves, plus a bonus round where the room picks its own sides. You tick the ones you like, and they take turns from game to game.",
       "Best of five, first side to three — or, with an end time, as many rounds as fit, the last ending on it.",
     ],
     bestFor: "Review where you want every player answering every question, and a room with a projector.",
     extra:
-      "A set needs 20 questions Face-off can use. For a set that's short, Qrewzi can write more from the set's own content, each one fact-checked. Pause, Next round and End are on the live page.",
+      "A set needs 20 questions Face-off can use, and no question is asked twice in a game. For a set that's short, Qrewzi can write more from the set's own content, each one fact-checked. Pause, Next round and End are on the live page, and a watch link puts the projector screen on another TV if you're playing from more than one place. The report grades each device on its questions.",
+  },
+  choose: {
+    lead: "Every student picks how they play.",
+    steps: [
+      "Pick Choose your way on the live page and tick the ways on offer: Qrewzers, Solo Arena, Face-off, Duels. Students all use the one room code.",
+      "Typing the code shows the ways as big buttons. Some students go round the QR codes, some sit and face off, some duel, some play on their own — all on the same set.",
+      "Each way is played exactly as it is on its own, with its own leaderboard. The projector shows the code and a board for each way, and follows Face-off once it's under way.",
+      "When you end the game, every way's teams and answers come together into one report, one email and one Edsby file — with each row saying how that student played.",
+    ],
+    bestFor: "A class where students like different kinds of play, on the same content.",
+    extra: "Face-off and Duels need two devices to start; a student who picked one without a partner is told why and offered the other ways. Builder isn't part of this mode.",
   },
   arena: {
     lead: "Everyone at their own seat.",
@@ -90,7 +102,11 @@ const DETAIL: Record<string, { lead: string; steps: string[]; bestFor: string; e
 const FAQ: FaqItem[] = [
   {
     q: "Which mode should we start with?",
-    a: "Qrewzers. It's the main game — teams go through the set in order — so it's the simplest to run the first time. Raiders suits a class that knows the game and likes choosing its route; Duels and Solo Arena suit a room where everyone has a device of their own; Face-off suits a review where you want the whole room answering at once.",
+    a: "Qrewzers. It's the main game — teams go through the set in order — so it's the simplest to run the first time. Raiders suits a class that knows the game and likes choosing its route; Duels and Solo Arena suit a room where everyone has a device of their own; Face-off suits a review where you want the whole room answering at once. And if your students like different kinds of play, Choose your way lets each one pick on the same room code.",
+  },
+  {
+    q: "What is Choose your way?",
+    a: "A mode where students type one room code and pick how they want to play — Qrewzers, Solo Arena, Face-off or Duels, whichever you tick. Everyone is on the same set, each way runs as it does alone, and when you end the game the scores of every way come together into one report.",
   },
   {
     q: "Does every player need their own device?",
@@ -141,6 +157,9 @@ export default function GameModesPage() {
                 <span aria-hidden="true">{m.emoji}</span> {m.name}
               </a>
             ))}
+            <a href="#choose" className="pill" style={{ fontSize: 13, padding: "8px 14px" }}>
+              <span aria-hidden="true">🎛️</span> Choose your way
+            </a>
             <a href="#builder" className="pill" style={{ fontSize: 13, padding: "8px 14px", background: "var(--cream-shade)" }}>
               <span aria-hidden="true">{BUILDER.emoji}</span> + {BUILDER.name}
             </a>
@@ -171,6 +190,49 @@ export default function GameModesPage() {
               </article>
             );
           })}
+        </div>
+      </section>
+
+      {/* ============================ CHOOSE YOUR WAY ============================ */}
+      <section id="choose" className="section-tight" style={{ scrollMarginTop: 70 }}>
+        <div className="container" style={{ maxWidth: 920 }}>
+          <div className="eyebrow" style={{ textAlign: "center" }}>One more way</div>
+          <h2 style={{ textAlign: "center", marginTop: 12 }}>
+            <span aria-hidden="true">🎛️</span> Choose your way: one code, every student&rsquo;s pick.
+          </h2>
+          <p style={{ marginTop: 16, fontSize: 17, color: "var(--slate)", textAlign: "center", maxWidth: "62ch", marginLeft: "auto", marginRight: "auto" }}>
+            {DETAIL.choose.lead} {DETAIL.choose.steps[1]}
+          </p>
+          <ol style={{ marginTop: 18, paddingLeft: 22, color: "var(--slate)", fontSize: 16, lineHeight: 1.6, display: "grid", gap: 6, maxWidth: "70ch", marginLeft: "auto", marginRight: "auto" }}>
+            {[0, 2, 3].map((i) => <li key={i}>{DETAIL.choose.steps[i]}</li>)}
+          </ol>
+          <p style={{ marginTop: 12, color: "var(--slate)", fontSize: 15, textAlign: "center" }}>{DETAIL.choose.extra}</p>
+        </div>
+      </section>
+
+      {/* ============================ FACE-OFF ROUNDS ============================ */}
+      <section id="faceoff-rounds" className="section-tight" style={{ background: "#fff", borderTop: "2px solid var(--navy)", borderBottom: "2px solid var(--navy)", scrollMarginTop: 70 }}>
+        <div className="container" style={{ maxWidth: 1000 }}>
+          <div className="eyebrow" style={{ textAlign: "center" }}>Inside Face-off</div>
+          <h2 style={{ textAlign: "center", marginTop: 12 }}>Special rounds between the questions.</h2>
+          <p style={{ marginTop: 16, fontSize: 17, color: "var(--slate)", textAlign: "center", maxWidth: "62ch", marginLeft: "auto", marginRight: "auto" }}>
+            Each has its own screen on the projector and on every device. You tick the ones you want, and the ones a game has room for take turns from game to game.
+          </p>
+          <div style={{ marginTop: 28, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 16 }}>
+            <Card title="🔴 Connect Four" body="One device a side picks the true statement of two; a right pick drops a piece. The other side can answer in secret and steal a piece. Four in a row wins." />
+            <Card title="❌ Tic-Tac-Toe" body="The same turns on a three-by-three board." />
+            <Card title="🕺 TapDance" body="Four statements on every device, one true. One pick, and it's final." />
+            <Card title="🪢 Tug of war" body="Right answers pull the flag across the rope; quicker ones pull harder." />
+            <Card title="⚡ Buzzer showdown" body="One device a side. First to buzz and type the answer takes it; a wrong answer lets the other steal." />
+            <Card title="💰 Wager round" body="Each side votes a bet of one to three before every question. It comes last, and winning it counts as two round wins." />
+            <Card title="👑 King of the Hill" body="Every device its own question at once, over five waves. The side on the summit takes a crown." />
+            <Card title="⚡ Race to tap" body="Two from each side race to tap the right answer. A wrong tap puts that player out for the question." />
+            <Card title="⏳ Time Thieves" body="Two clocks, each side its own questions. Get most of a question right to steal seconds from the other clock." />
+            <Card title="🔀 Pick your side" body="A bonus round with sides the room picks, like Cat lovers and Dog lovers, for that round only." />
+          </div>
+          <p style={{ marginTop: 24, textAlign: "center", color: "var(--slate)" }}>
+            More in <Link href="/face-off" style={{ fontWeight: 900 }}>Face-off, round by round →</Link>
+          </p>
         </div>
       </section>
 

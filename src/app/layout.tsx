@@ -126,9 +126,11 @@ const jsonLd = {
       ],
       audience: { "@type": "EducationalAudience", educationalRole: "teacher" },
       featureList: [
-        "Five game modes: Qrewzers (station to station), Raiders (mystery boxes), Duels (1-on-1 — a quiz race, Connect Four, Tic-Tac-Toe, a buzz race or Brain Blitz), Face-off (the whole room in two sides) and Solo Arena (every player at their own seat)",
+        "Five game modes: Qrewzers (station to station), Raiders (mystery boxes), Duels (1-on-1 — a quiz race, Connect Four, Tic-Tac-Toe, a buzz race or Brain Blitz), Face-off (the whole room in two sides) and Solo Arena (every player at their own seat), or Choose your way, where each student picks how to play on one room code",
         "Builder add-on: every task adds a layer to the team's build, with a Master Builder award",
         "A face-off once a game: the whole room in two sides for rapid questions, faster right answers earning extra",
+        "Face-off special rounds: Connect Four, Tic-Tac-Toe, TapDance, Tug of war, a Buzzer showdown, a Wager round, King of the Hill, Race to tap and Time Thieves, taking turns from game to game",
+        "Practice tests, practice quizzes and the Study Guide that go offline and send their answers when the device is back online",
         "Trophies that change hands: Best Streak and Deep Thinker",
         "Groups named for the lesson, or your school's houses, with a house showdown",
         "Trivia nights from nine checked question banks, or on your own topic",

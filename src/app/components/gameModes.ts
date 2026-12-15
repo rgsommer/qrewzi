@@ -15,7 +15,7 @@ export const GAME_MODES: GameMode[] = [
   { id: "troopers", name: "Qrewzers", emoji: "🪖", blurb: "Teams go station to station, through the set in order." },
   { id: "raiders", name: "Raiders", emoji: "🏴‍☠️", blurb: "Teams raid the mystery boxes, picking their next one." },
   { id: "duels", name: "Duels", emoji: "🥊", blurb: "Every player on their own — paired 1-on-1, then with someone new after every duel; first right answer wins. A different game each duel: a quiz race, Connect Four, Tic-Tac-Toe, a buzz race or Brain Blitz." },
-  { id: "faceoff", name: "Face-off", emoji: "⚔️", blurb: "The whole room in two sides, rapid-fire rounds on the screen — and a Connect Four round in the middle. Faster right answers earn extra." },
+  { id: "faceoff", name: "Face-off", emoji: "⚔️", blurb: "The whole room in two sides, rapid-fire rounds on the screen — with special rounds like Connect Four, Tug of war and a Wager round between them. Faster right answers earn extra." },
   { id: "arena", name: "Solo Arena", emoji: "🏟️", blurb: "Everyone on their own device at their seat, every player for themself, through the set in order." },
 ];
 
