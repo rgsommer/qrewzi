@@ -61,7 +61,7 @@ const FAQ: FaqItem[] = [
   },
   {
     q: "Can I run the same hunt again?",
-    a: "Yes. A hunt is saved like any set, so it launches again from Task Sets. Regenerate it for a fresh deal of nature finds and prompts, keeping the ones you wrote yourself, or make a new hunt from any set you have.",
+    a: "Yes. A hunt is saved like any set, so it launches again from Qrewzi Sets. Regenerate it for a fresh deal of nature finds and prompts, keeping the ones you wrote yourself, or make a new hunt from any set you have.",
   },
 ];
 

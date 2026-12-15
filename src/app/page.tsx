@@ -62,7 +62,7 @@ export default function HomePage() {
                 Try it live now →
               </a>
               {/* Quick Launch: the teacher who is ready to run one. A free
-                  account, then straight to "Create a task set" — subject,
+                  account, then straight to "Create a Qrewzi Set" — subject,
                   grade, topic — and "Launch now" on the set it builds. Signed
                   in already, the sign-up page passes them straight through. */}
               <a href="https://set.qrewzi.com/signup?next=/teacher/ai-tasksets" className="btn btn-secondary" data-testid="quick-launch">

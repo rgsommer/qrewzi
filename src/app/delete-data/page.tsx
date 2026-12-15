@@ -54,7 +54,7 @@ export default function DeleteDataPage() {
         <h2 style={{ ...H, marginTop: 36 }}>What is deleted</h2>
         <ul style={{ ...P, marginTop: 10, paddingLeft: 22, display: "grid", gap: 6 }}>
           <li><b>Students:</b> your name and team name in game reports, your answers, drawings, photos and recordings, the email and streak kept for your results, and any bug reports you sent.</li>
-          <li><b>Teachers and hosts:</b> your account, your task sets, the reports of the games you ran, and your class lists.</li>
+          <li><b>Teachers and hosts:</b> your account, your Qrewzi Sets, the reports of the games you ran, and your class lists.</li>
         </ul>
 
         <h2 style={{ ...H, marginTop: 28 }}>What is kept</h2>
