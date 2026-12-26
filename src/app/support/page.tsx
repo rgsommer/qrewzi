@@ -45,6 +45,15 @@ const STUDENTS: FaqItem[] = [
   },
 ];
 
+// "Email us your template" opens an email already laid out with what we need.
+const GRADEBOOK_BODY = [
+  "Our grade book software:",
+  "Our school:",
+  "",
+  "I've attached its import template (blank, with no student names).",
+].join("\n");
+const GRADEBOOK_MAILTO = `mailto:hello@qrewzi.com?subject=${encodeURIComponent("Grade book import request")}&body=${encodeURIComponent(GRADEBOOK_BODY)}`;
+
 const TEACHERS: FaqItem[] = [
   {
     q: "How do I make a game for my class?",
@@ -53,6 +62,12 @@ const TEACHERS: FaqItem[] = [
   {
     q: "How is each student graded when a team shares a device?",
     a: "The tablet deals the tasks round the team evenly and records whose turn each answer was. Each student's grade blends their own turns with the team's — 70% own turns unless you change it — and filler answers like keyboard mash are flagged for you. You see it all in your report and the Edsby CSV; students see feedback, not grades.",
+  },
+  {
+    id: "gradebook",
+    q: "Can I import Qrewzi grades into my grade book?",
+    a: "Yes. On Plus and Pro, your report comes with a grade file made for Edsby. If your school uses something else that can import a file, email hello@qrewzi.com with its name and a blank copy of its import template, with no student names in it. We'll make Qrewzi's file match it within three school days.",
+    action: { label: "Email us your template", href: GRADEBOOK_MAILTO },
   },
   {
     q: "Can we play outside?",

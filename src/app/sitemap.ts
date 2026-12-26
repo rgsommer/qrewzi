@@ -49,7 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     p("/free",          0.6, "monthly", dec12),
     p("/about",         0.5, "monthly", dec12),
     p("/app",           0.6, "monthly", new Date("2026-11-28")),
-    p("/support",       0.4, "monthly"),
+    p("/support",       0.4, "monthly", new Date("2026-12-26")),
     p("/contact",       0.4, "monthly", new Date("2026-11-28")),
     p("/privacy",       0.3, "monthly"),
     p("/delete-data",   0.2, "monthly"),
