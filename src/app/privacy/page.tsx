@@ -40,7 +40,8 @@ export default function PrivacyPage() {
             <b>When students study, or write a quiz or test:</b> the student&apos;s name
             (and student number, if the teacher&apos;s class list has one), a PIN we store
             only in scrambled form, answers, marks, practice time, when they left a quiz
-            or test screen, photos of written work, and what they earn and choose, such
+            or test screen, made its window smaller, put it beside another window or
+            clicked outside it, photos of written work, and what they earn and choose, such
             as gold, pets and avatars. Study boards show classmates a made-up name in
             place of the real one.
           </p>
