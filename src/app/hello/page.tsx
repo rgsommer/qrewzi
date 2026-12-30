@@ -20,6 +20,11 @@
 // (backend engine noteAsk: warm, follow-ups stop, Richard is emailed and makes it). The rest —
 // the video, the three points, the price, why Richard built it — follows for anyone who wants it.
 //
+// 2026-12-29 (owner: "add it to the outreach page"): a school's page also offers a code for their
+// own class, under the first card — set.qrewzi.com/try, a grade and a subject, and the class plays
+// it from play.qrewzi.com on their own devices with nothing set up (Solo Arena). It carries this
+// email's tag, so the code is credited to the outreach.
+//
 // Their name comes from GET api.curriculate.net/outreach/hello?t=, and the
 // page tells the server it was seen (POST /outreach/hello/seen) only after a
 // few seconds on a visible screen: school link scanners fetch the page but do
@@ -125,6 +130,7 @@ export default function HelloPage() {
 
   const demoHref = hello.demoUrl || `https://set.qrewzi.com/demo?utm_source=outreach&utm_medium=email&utm_campaign=${encodeURIComponent(token || "page")}`;
   const talkHref = hello.talkUrl || "mailto:hello@qrewzi.com?subject=Qrewzi%20%E2%80%94%2015%20minutes";
+  const classHref = `https://set.qrewzi.com/try?utm_source=outreach&utm_medium=email&utm_campaign=${encodeURIComponent(token || "page")}`;
   const first = hello.firstName?.trim();
   const org = hello.organisation?.trim();
   const kind = hello.page === "youth" || hello.page === "party" ? hello.page : hello.audience === "workplace" ? "workplace" : "school";
@@ -171,6 +177,18 @@ export default function HelloPage() {
               </>
             )}
           </div>
+          {kind === "school" ? (
+            <div className="card" style={{ padding: "clamp(18px, 3vw, 26px)", marginTop: 18 }} data-testid="hello-class-code">
+              <div style={{ fontWeight: 800, fontSize: 20 }}>🏫 Or try it with your class — nothing to set up.</div>
+              <p style={{ marginTop: 8, fontSize: 17, color: "var(--slate)", lineHeight: 1.45 }}>
+                Pick a grade and a subject to get a code. Write <b>play.qrewzi.com</b> and the code on your board, and
+                your students play on their own devices, from their seats. No account, nothing to open on your computer.
+              </p>
+              <a href={classHref} className="btn btn-secondary" style={{ marginTop: 14 }} data-testid="hello-class-code-link">
+                Get a code for my class →
+              </a>
+            </div>
+          ) : null}
           {showAsk ? <AskForGame token={token} first={first} already={!!hello.asked} /> : null}
         </div>
       </section>
